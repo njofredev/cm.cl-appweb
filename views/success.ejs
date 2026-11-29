@@ -1,39 +1,53 @@
 <%- include('partials/header') %>
 
-<div class="max-w-2xl mx-auto bg-white p-8 sm:p-12 rounded-2xl border border-slate-200 shadow-md text-center">
-  <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+<div class="max-w-2xl mx-auto bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-sm text-center">
+  <div class="w-20 h-20 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl">
     <i class="fa-solid fa-circle-check"></i>
   </div>
 
-  <h1 class="text-3xl font-extrabold text-slate-900 mb-2">¡Pedido Recibido con Éxito!</h1>
-  <p class="text-slate-600 mb-6">Gracias, <strong class="text-slate-900"><%= order.customerName %></strong>. Nos comunicaremos contigo para coordinar el pago y la entrega.</p>
+  <span class="inline-block bg-emerald-50 text-emerald-800 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+    Orden #<%= order.code %>
+  </span>
 
-  <div class="bg-slate-50 p-6 rounded-xl text-left border border-slate-200 mb-8 space-y-3">
-    <div class="flex justify-between text-sm border-b pb-2">
+  <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">¡Pedido Recibido con Éxito!</h1>
+  <p class="text-slate-600 text-sm sm:text-base mb-8">
+    Gracias, <strong class="text-slate-900"><%= order.customerName %></strong>. Hemos registrado tu solicitud y coordinaremos el pago y despacho a la brevedad.
+  </p>
+
+  <div class="bg-slate-50 p-6 rounded-2xl text-left border border-slate-200/80 mb-8 space-y-3 text-sm">
+    <div class="flex justify-between border-b border-slate-200/70 pb-2.5">
       <span class="text-slate-500">Fecha y Hora:</span>
-      <span class="font-medium text-slate-800"><%= order.date %></span>
+      <span class="font-semibold text-slate-800"><%= order.date %></span>
     </div>
-    <div class="flex justify-between text-sm border-b pb-2">
+    <div class="flex justify-between border-b border-slate-200/70 pb-2.5">
+      <span class="text-slate-500">Documento:</span>
+      <span class="font-semibold text-slate-800"><%= order.docType %> (<%= order.customerRut %>)</span>
+    </div>
+    <div class="flex justify-between border-b border-slate-200/70 pb-2.5">
+      <span class="text-slate-500">Modalidad:</span>
+      <span class="font-semibold text-slate-800"><%= order.deliveryMethod %></span>
+    </div>
+    <div class="flex justify-between border-b border-slate-200/70 pb-2.5">
       <span class="text-slate-500">Teléfono:</span>
-      <span class="font-medium text-slate-800"><%= order.customerPhone %></span>
+      <span class="font-semibold text-slate-800"><%= order.customerPhone %></span>
     </div>
-    <div class="flex justify-between text-sm border-b pb-2">
-      <span class="text-slate-500">Despacho a:</span>
-      <span class="font-medium text-slate-800"><%= order.customerAddress %></span>
+    <div class="flex justify-between border-b border-slate-200/70 pb-2.5 gap-4">
+      <span class="text-slate-500 shrink-0">Dirección:</span>
+      <span class="font-semibold text-slate-800 text-right"><%= order.customerAddress %></span>
     </div>
-    <div class="flex justify-between items-center pt-2">
-      <span class="font-bold text-slate-800">Total a Pagar:</span>
-      <span class="text-2xl font-black text-emerald-700">$<%= order.total.toLocaleString('es-CL') %></span>
+    <div class="flex justify-between items-baseline pt-2">
+      <span class="font-extrabold text-slate-900 text-base">Total a Pagar:</span>
+      <span class="text-2xl font-black text-emerald-900">$<%= order.total.toLocaleString('es-CL') %></span>
     </div>
   </div>
 
-  <div class="flex flex-col sm:flex-row gap-4 justify-center">
-    <a href="/" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3 rounded-xl transition">
+  <div class="flex flex-col sm:flex-row gap-3 justify-center">
+    <a href="/" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-3.5 rounded-xl transition">
       Volver a la Tienda
     </a>
-    <a href="https://wa.me/569XXXXXXXX?text=Hola,%20acabo%20de%20hacer%20el%20pedido%20a%20nombre%20de%20<%= encodeURIComponent(order.customerName) %>" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center space-x-2">
+    <a href="https://wa.me/569XXXXXXXX?text=<%= encodeURIComponent(`Hola Comercial Melgarejo, acabo de enviar el pedido #${order.code} a nombre de ${order.customerName} por un total de $${order.total.toLocaleString('es-CL')}.`) %>" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition flex items-center justify-center space-x-2">
       <i class="fa-brands fa-whatsapp text-lg"></i>
-      <span>Avisar por WhatsApp</span>
+      <span>Confirmar por WhatsApp</span>
     </a>
   </div>
 </div>

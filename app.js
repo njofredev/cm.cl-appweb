@@ -6,6 +6,9 @@ require('dotenv').config();
 
 const app = express();
 
+// Trust proxy en cPanel / Passenger para cookies y HTTPS
+app.set('trust proxy', 1);
+
 // Configuración de Vistas (EJS)
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -20,7 +23,10 @@ app.use(
     secret: process.env.SESSION_SECRET || 'melgarejo_secret_fallback',
     resave: false,
     saveUninitialized: true,
-    cookie: { secure: process.env.NODE_ENV === 'production' }
+    cookie: {
+      secure: false, // En cPanel Passenger HTTPS se termina en Apache/Nginx; evita pérdida de sesión si se accede por HTTP/HTTPS mixto
+      maxAge: 1000 * 60 * 60 * 24 * 7
+    }
   })
 );
 
@@ -29,7 +35,10 @@ app.use((req, res, next) => {
   if (!req.session.cart) {
     req.session.cart = [];
   }
-  res.locals.cartCount = req.session.cart.reduce((total, item) => total + item.quantity, 0);
+  const cart = req.session.cart;
+  res.locals.cart = cart;
+  res.locals.cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+  res.locals.cartTotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
   next();
 });
 

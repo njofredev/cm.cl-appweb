@@ -1,28 +1,121 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-300 py-10 mt-12 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div>
-        <h3 class="text-xl font-bold text-white mb-3">Comercial Melgarejo</h3>
-        <p class="text-sm text-slate-400">Distribución mayorista y detalle de productos de primera necesidad. Envíos y retiro coordinado.</p>
+  <footer class="bg-slate-950 text-slate-300 pt-14 pb-8 mt-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div class="md:col-span-2">
+        <div class="flex items-center space-x-3 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-emerald-800 text-amber-300 flex items-center justify-center font-black">CM</div>
+          <h3 class="text-lg font-extrabold text-white tracking-tight">COMERCIAL MELGAREJO</h3>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+          Distribución mayorista y detalle de abarrotes, alimentos y productos de alta rotación. Abastecimiento confiable para almacenes, restaurantes y familias.
+        </p>
       </div>
+
       <div>
-        <h4 class="text-md font-semibold text-white mb-3">Contacto</h4>
-        <ul class="text-sm space-y-2 text-slate-400">
-          <li><i class="fa-solid fa-globe mr-2 text-emerald-400"></i>comercialmelgarejo.cl</li>
-          <li><i class="fa-solid fa-shop mr-2 text-emerald-400"></i>tienda.comercialmelgarejo.cl</li>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Navegación</h4>
+        <ul class="text-sm space-y-2.5 text-slate-400">
+          <li><a href="/" class="hover:text-amber-300 transition">Inicio</a></li>
+          <li><a href="/#catalogo" class="hover:text-amber-300 transition">Catálogo Mayorista</a></li>
+          <li><a href="/cart" class="hover:text-amber-300 transition">Ver Carrito</a></li>
         </ul>
       </div>
+
       <div>
-        <h4 class="text-md font-semibold text-white mb-3">Garantía</h4>
-        <p class="text-sm text-slate-400">Compras seguras y atención personalizada directa vía canal mayorista.</p>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Canales Oficiales</h4>
+        <ul class="text-sm space-y-2.5 text-slate-400">
+          <li class="flex items-center"><i class="fa-solid fa-globe w-5 text-emerald-400"></i><span>comercialmelgarejo.cl</span></li>
+          <li class="flex items-center"><i class="fa-solid fa-shop w-5 text-emerald-400"></i><span>tienda.comercialmelgarejo.cl</span></li>
+          <li class="flex items-center"><i class="fa-solid fa-file-invoice w-5 text-emerald-400"></i><span>Emisión de Boleta y Factura</span></li>
+        </ul>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-4 border-t border-slate-800 text-xs text-center text-slate-500">
-      &copy; <%= new Date().getFullYear() %> Comercial Melgarejo - Todos los derechos reservados.
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+      <span>&copy; <%= new Date().getFullYear() %> Comercial Melgarejo. Todos los derechos reservados.</span>
+      <span>Precios expresados en Pesos Chilenos (CLP)</span>
     </div>
   </footer>
 
+  <!-- Drawer Lateral del Carrito -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+    <div id="cart-backdrop" class="drawer-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-xs opacity-0"></div>
+    <div class="fixed inset-y-0 right-0 flex max-w-full pl-8">
+      <div id="cart-panel" class="drawer-panel w-screen max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full">
+        
+        <!-- Cabecera Drawer -->
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+          <div class="flex items-center space-x-2.5">
+            <i class="fa-solid fa-bag-shopping text-emerald-800 text-lg"></i>
+            <h2 class="text-lg font-extrabold text-slate-900">Tu Pedido</h2>
+          </div>
+          <button type="button" data-close-cart class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 flex items-center justify-center transition cursor-pointer">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Lista de items -->
+        <div id="drawer-cart-items" class="flex-1 overflow-y-auto px-6 py-2">
+          <% if (!cart || cart.length === 0) { %>
+            <div class="flex flex-col items-center justify-center h-full text-center py-12 px-4">
+              <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid fa-basket-shopping"></i>
+              </div>
+              <p class="font-bold text-slate-800 text-base">Tu carrito está vacío</p>
+              <p class="text-slate-500 text-xs mt-1">Agrega productos del catálogo para armar tu pedido mayorista.</p>
+            </div>
+          <% } else { %>
+            <% cart.forEach(item => { %>
+              <div class="flex gap-3 py-4 border-b border-slate-100 last:border-0">
+                <img src="<%= item.image %>" alt="<%= item.name %>" class="w-16 h-16 rounded-xl object-cover bg-slate-100 shrink-0 border border-slate-200/60">
+                <div class="flex-1 min-w-0">
+                  <h4 class="text-sm font-bold text-slate-900 truncate"><%= item.name %></h4>
+                  <p class="text-xs text-slate-500 mt-0.5">$<%= item.price.toLocaleString('es-CL') %> c/u</p>
+                  <div class="flex items-center justify-between mt-2">
+                    <div class="inline-flex items-center border border-slate-200 rounded-lg bg-slate-50">
+                      <button type="button" data-drawer-qty="<%= item.id %>" data-next-qty="<%= item.quantity - 1 %>" class="px-2 py-1 text-xs text-slate-600 hover:text-emerald-800 font-bold">-</button>
+                      <span class="px-2 text-xs font-bold text-slate-800"><%= item.quantity %></span>
+                      <button type="button" data-drawer-qty="<%= item.id %>" data-next-qty="<%= item.quantity + 1 %>" class="px-2 py-1 text-xs text-slate-600 hover:text-emerald-800 font-bold">+</button>
+                    </div>
+                    <span class="text-sm font-extrabold text-emerald-800">$<%= (item.price * item.quantity).toLocaleString('es-CL') %></span>
+                  </div>
+                </div>
+              </div>
+            <% }) %>
+          <% } %>
+        </div>
+
+        <!-- Pie del Drawer -->
+        <div id="drawer-cart-footer" class="border-t border-slate-200 p-6 bg-slate-50 <%= (!cart || cart.length === 0) ? 'hidden' : '' %>">
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-sm font-semibold text-slate-600">Subtotal Estimado</span>
+            <span data-cart-total class="text-2xl font-black text-emerald-800">$<%= (cartTotal || 0).toLocaleString('es-CL') %></span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <a href="/cart" class="text-center border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-bold py-3 rounded-xl text-sm transition">
+              Ver Carrito
+            </a>
+            <a href="/cart/checkout" class="text-center bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">
+              Finalizar Pedido
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Flotante -->
+  <div id="store-toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-3 transition-all duration-300 translate-y-4 opacity-0 pointer-events-none border border-slate-700">
+    <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs shrink-0">
+      <i class="fa-solid fa-check"></i>
+    </div>
+    <span id="store-toast-text" class="text-sm font-semibold">Producto agregado</span>
+    <button type="button" data-open-cart class="text-xs font-bold text-amber-300 hover:text-amber-200 underline ml-2 cursor-pointer">
+      Ver
+    </button>
+  </div>
+
+  <script src="/js/store.js"></script>
 </body>
 </html>
