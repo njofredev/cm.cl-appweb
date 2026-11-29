@@ -1,4 +1,4 @@
-/* Sistema de diseño Comercial Melgarejo */
+/* Sistema de diseño Comercial Melgarejo - Modern Web Guidance */
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -16,6 +16,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Cross-document View Transitions entre catálogo y detalle de producto */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 /* Ocultar flechas nativas de input number */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
@@ -26,8 +33,22 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
-/* Animación suave de tarjetas */
+/* Utilidad accesible para lectores de pantalla */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Tarjetas de producto */
 .product-card {
+  view-transition-name: match-element;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -35,11 +56,125 @@ input[type="number"] {
   transform: translateY(-4px);
 }
 
-/* Drawer backdrop & panel */
-.drawer-backdrop {
-  transition: opacity 0.25s ease;
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+  .product-card:hover {
+    transform: none;
+  }
 }
 
-.drawer-panel {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+/* ==========================================================================
+   Drawer Modal Nativo (<dialog id="cart-drawer">) en Top Layer
+   ========================================================================== */
+dialog#cart-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  width: min(100vw, 28rem);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 28rem;
+  background: #ffffff;
+  box-shadow: -12px 0 32px rgb(15 23 42 / 0.18);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog#cart-drawer {
+    transform: translateX(100%);
+  }
+}
+
+dialog#cart-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+dialog#cart-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog#cart-drawer[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateX(0);
+
+    @starting-style {
+      transform: translateX(100%);
+    }
+  }
+}
+
+dialog#cart-drawer::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(15 23 42 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog#cart-drawer[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(15 23 42 / 0.55);
+  backdrop-filter: blur(2px);
+
+  @starting-style {
+    background-color: rgb(15 23 42 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog#cart-drawer,
+  dialog#cart-drawer::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* ==========================================================================
+   Validación de formularios diferida tras interacción (:user-invalid)
+   ========================================================================== */
+.field-hint {
+  display: block;
+  color: #64748b;
+  font-size: 0.75rem;
+  margin-bottom: 0.375rem;
+}
+
+.field-error {
+  display: none;
+  color: #b91c1c;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 0.375rem;
+}
+
+.store-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.store-input:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.store-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #059669;
 }

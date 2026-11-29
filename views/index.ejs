@@ -2,7 +2,6 @@
 
 <!-- Hero Section -->
 <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800 text-white shadow-xl mb-8">
-  <!-- Decoración de fondo -->
   <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
   <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -24,41 +23,40 @@
       <div class="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
         <a href="#catalogo" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-7 py-3.5 rounded-xl shadow-lg transition flex items-center justify-center space-x-2">
           <span>Explorar Catálogo</span>
-          <i class="fa-solid fa-arrow-down text-sm"></i>
+          <i class="fa-solid fa-arrow-down text-sm" aria-hidden="true"></i>
         </a>
         <button type="button" data-open-cart class="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-3.5 rounded-xl backdrop-blur-xs transition flex items-center justify-center space-x-2 cursor-pointer">
-          <i class="fa-solid fa-bag-shopping text-amber-300"></i>
+          <i class="fa-solid fa-bag-shopping text-amber-300" aria-hidden="true"></i>
           <span>Revisar Mi Pedido</span>
         </button>
       </div>
     </div>
 
-    <!-- Tarjetas de confianza laterales en desktop -->
     <div class="grid grid-cols-2 gap-3.5 w-full lg:w-auto lg:min-w-[340px]">
       <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
         <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2.5">
-          <i class="fa-solid fa-boxes-packing"></i>
+          <i class="fa-solid fa-boxes-packing" aria-hidden="true"></i>
         </div>
         <p class="font-bold text-sm text-white">Formato Mayorista</p>
         <p class="text-xs text-emerald-100/75 mt-0.5">Sacos, cajas y packs cerrados</p>
       </div>
       <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
         <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2.5">
-          <i class="fa-solid fa-file-invoice-dollar"></i>
+          <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
         </div>
         <p class="font-bold text-sm text-white">Boleta o Factura</p>
         <p class="text-xs text-emerald-100/75 mt-0.5">Documentación al día</p>
       </div>
       <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
         <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2.5">
-          <i class="fa-solid fa-truck-fast"></i>
+          <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
         </div>
         <p class="font-bold text-sm text-white">Despacho Ágil</p>
         <p class="text-xs text-emerald-100/75 mt-0.5">Envíos y retiro en local</p>
       </div>
       <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
         <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2.5">
-          <i class="fa-brands fa-whatsapp"></i>
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
         </div>
         <p class="font-bold text-sm text-white">Atención Directa</p>
         <p class="text-xs text-emerald-100/75 mt-0.5">Seguimiento personalizado</p>
@@ -70,10 +68,11 @@
 <!-- Buscador móvil -->
 <div class="md:hidden mb-5">
   <div class="relative">
-    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm" aria-hidden="true"></i>
     <input
       type="search"
       data-catalog-search
+      aria-label="Buscar productos o SKU"
       placeholder="Buscar productos o SKU..."
       class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-emerald-700 focus:outline-none shadow-xs"
     >
@@ -83,7 +82,6 @@
 <!-- Sección Catálogo -->
 <section id="catalogo" class="scroll-mt-20">
   
-  <!-- Cabecera y Controles del Catálogo -->
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
     <div>
       <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Stock Disponible</span>
@@ -105,12 +103,16 @@
     </div>
   </div>
 
+  <!-- Región de estado accesible para ordenamiento -->
+  <p id="reorder-status" role="status" class="visually-hidden"></p>
+
   <!-- Pills de Categorías -->
-  <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+  <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar" role="group" aria-label="Filtrar por categoría">
     <% categories.forEach((cat, idx) => { %>
       <button
         type="button"
         data-category-btn="<%= cat %>"
+        aria-pressed="<%= idx === 0 ? 'true' : 'false' %>"
         class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition whitespace-nowrap cursor-pointer <%= idx === 0 ? 'bg-emerald-900 text-white border-emerald-900 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-700' %>"
       >
         <%= cat %>
@@ -120,8 +122,9 @@
 
   <!-- Grid de Productos -->
   <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-    <% products.forEach(product => { 
+    <% products.forEach((product, idx) => { 
       const discount = product.oldPrice ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) : 0;
+      const isPriorityImage = idx < 2;
     %>
       <article
         data-product-card
@@ -132,17 +135,18 @@
         data-price="<%= product.price %>"
         class="product-card bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl overflow-hidden flex flex-col"
       >
-        <!-- Imagen con enlace al detalle -->
         <a href="/producto/<%= product.id %>" class="block relative h-52 bg-slate-100 overflow-hidden group">
           <img
             src="<%= product.image %>"
             alt="<%= product.name %>"
-            loading="lazy"
+            width="800"
+            height="520"
+            <% if (isPriorityImage) { %>fetchpriority="high"<% } else { %>loading="lazy"<% } %>
+            style="view-transition-name: product-img-<%= product.id %>"
             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
           >
           <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition"></div>
 
-          <!-- Badges -->
           <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
             <% if (product.badge) { %>
               <span class="bg-emerald-900/90 backdrop-blur-xs text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-xs">
@@ -161,7 +165,6 @@
           </span>
         </a>
 
-        <!-- Cuerpo de tarjeta -->
         <div class="p-5 flex-grow flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold mb-1">
@@ -180,7 +183,6 @@
             </p>
           </div>
 
-          <!-- Precio y Controles -->
           <div class="mt-5 pt-4 border-t border-slate-100">
             <div class="flex items-baseline justify-between mb-3.5">
               <div>
@@ -200,15 +202,14 @@
             <form action="/cart/add" method="POST" class="js-add-to-cart flex items-center gap-2">
               <input type="hidden" name="productId" value="<%= product.id %>">
               
-              <!-- Selector cantidad -->
               <div data-qty-wrapper class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50 h-10 shrink-0">
-                <button type="button" data-qty-step="-1" class="px-2.5 h-full text-slate-600 hover:text-emerald-800 font-bold text-sm cursor-pointer">-</button>
-                <input type="number" name="quantity" value="1" min="1" class="w-9 text-center bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none">
-                <button type="button" data-qty-step="1" class="px-2.5 h-full text-slate-600 hover:text-emerald-800 font-bold text-sm cursor-pointer">+</button>
+                <button type="button" aria-label="Disminuir cantidad" data-qty-step="-1" class="px-2.5 h-full text-slate-600 hover:text-emerald-800 font-bold text-sm cursor-pointer">-</button>
+                <input type="number" aria-label="Cantidad" name="quantity" value="1" min="1" class="w-9 text-center bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none">
+                <button type="button" aria-label="Aumentar cantidad" data-qty-step="1" class="px-2.5 h-full text-slate-600 hover:text-emerald-800 font-bold text-sm cursor-pointer">+</button>
               </div>
 
               <button type="submit" class="flex-1 h-10 bg-emerald-800 hover:bg-emerald-900 text-white px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center space-x-2 shadow-xs cursor-pointer">
-                <i class="fa-solid fa-cart-plus"></i>
+                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
                 <span>Agregar</span>
               </button>
             </form>
@@ -221,7 +222,7 @@
   <!-- Estado vacío al filtrar -->
   <div id="catalog-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center mt-6">
     <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
-      <i class="fa-solid fa-magnifying-glass"></i>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
     </div>
     <h3 class="text-lg font-bold text-slate-800">No encontramos productos</h3>
     <p class="text-sm text-slate-500 mt-1">Intenta con otro término de búsqueda o selecciona "Todos" en categorías.</p>

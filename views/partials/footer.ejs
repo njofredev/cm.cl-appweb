@@ -25,9 +25,9 @@
       <div>
         <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Canales Oficiales</h4>
         <ul class="text-sm space-y-2.5 text-slate-400">
-          <li class="flex items-center"><i class="fa-solid fa-globe w-5 text-emerald-400"></i><span>comercialmelgarejo.cl</span></li>
-          <li class="flex items-center"><i class="fa-solid fa-shop w-5 text-emerald-400"></i><span>tienda.comercialmelgarejo.cl</span></li>
-          <li class="flex items-center"><i class="fa-solid fa-file-invoice w-5 text-emerald-400"></i><span>Emisión de Boleta y Factura</span></li>
+          <li class="flex items-center"><i class="fa-solid fa-globe w-5 text-emerald-400" aria-hidden="true"></i><span>comercialmelgarejo.cl</span></li>
+          <li class="flex items-center"><i class="fa-solid fa-shop w-5 text-emerald-400" aria-hidden="true"></i><span>tienda.comercialmelgarejo.cl</span></li>
+          <li class="flex items-center"><i class="fa-solid fa-file-invoice w-5 text-emerald-400" aria-hidden="true"></i><span>Emisión de Boleta y Factura</span></li>
         </ul>
       </div>
     </div>
@@ -38,77 +38,68 @@
     </div>
   </footer>
 
-  <!-- Drawer Lateral del Carrito -->
-  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
-    <div id="cart-backdrop" class="drawer-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-xs opacity-0"></div>
-    <div class="fixed inset-y-0 right-0 flex max-w-full pl-8">
-      <div id="cart-panel" class="drawer-panel w-screen max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full">
-        
-        <!-- Cabecera Drawer -->
-        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-          <div class="flex items-center space-x-2.5">
-            <i class="fa-solid fa-bag-shopping text-emerald-800 text-lg"></i>
-            <h2 class="text-lg font-extrabold text-slate-900">Tu Pedido</h2>
-          </div>
-          <button type="button" data-close-cart class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 flex items-center justify-center transition cursor-pointer">
-            <i class="fa-solid fa-xmark text-lg"></i>
-          </button>
-        </div>
+  <!-- Drawer Modal Nativo (<dialog> en Top Layer con light-dismiss) -->
+  <dialog id="cart-drawer" closedby="any" aria-labelledby="cart-drawer-title">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 shrink-0">
+      <div class="flex items-center space-x-2.5">
+        <i class="fa-solid fa-bag-shopping text-emerald-800 text-lg" aria-hidden="true"></i>
+        <h1 id="cart-drawer-title" class="text-lg font-extrabold text-slate-900">Tu Pedido</h1>
+      </div>
+      <button type="button" data-close-cart autofocus aria-label="Cerrar panel del carrito" class="w-9 h-9 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/60 flex items-center justify-center transition cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+      </button>
+    </div>
 
-        <!-- Lista de items -->
-        <div id="drawer-cart-items" class="flex-1 overflow-y-auto px-6 py-2">
-          <% if (!cart || cart.length === 0) { %>
-            <div class="flex flex-col items-center justify-center h-full text-center py-12 px-4">
-              <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-4">
-                <i class="fa-solid fa-basket-shopping"></i>
-              </div>
-              <p class="font-bold text-slate-800 text-base">Tu carrito está vacío</p>
-              <p class="text-slate-500 text-xs mt-1">Agrega productos del catálogo para armar tu pedido mayorista.</p>
-            </div>
-          <% } else { %>
-            <% cart.forEach(item => { %>
-              <div class="flex gap-3 py-4 border-b border-slate-100 last:border-0">
-                <img src="<%= item.image %>" alt="<%= item.name %>" class="w-16 h-16 rounded-xl object-cover bg-slate-100 shrink-0 border border-slate-200/60">
-                <div class="flex-1 min-w-0">
-                  <h4 class="text-sm font-bold text-slate-900 truncate"><%= item.name %></h4>
-                  <p class="text-xs text-slate-500 mt-0.5">$<%= item.price.toLocaleString('es-CL') %> c/u</p>
-                  <div class="flex items-center justify-between mt-2">
-                    <div class="inline-flex items-center border border-slate-200 rounded-lg bg-slate-50">
-                      <button type="button" data-drawer-qty="<%= item.id %>" data-next-qty="<%= item.quantity - 1 %>" class="px-2 py-1 text-xs text-slate-600 hover:text-emerald-800 font-bold">-</button>
-                      <span class="px-2 text-xs font-bold text-slate-800"><%= item.quantity %></span>
-                      <button type="button" data-drawer-qty="<%= item.id %>" data-next-qty="<%= item.quantity + 1 %>" class="px-2 py-1 text-xs text-slate-600 hover:text-emerald-800 font-bold">+</button>
-                    </div>
-                    <span class="text-sm font-extrabold text-emerald-800">$<%= (item.price * item.quantity).toLocaleString('es-CL') %></span>
-                  </div>
+    <div id="drawer-cart-items" class="flex-1 overflow-y-auto px-6 py-2">
+      <% if (!cart || cart.length === 0) { %>
+        <div class="flex flex-col items-center justify-center h-full text-center py-12 px-4">
+          <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+          </div>
+          <p class="font-bold text-slate-800 text-base">Tu carrito está vacío</p>
+          <p class="text-slate-500 text-xs mt-1">Agrega productos del catálogo para armar tu pedido mayorista.</p>
+        </div>
+      <% } else { %>
+        <% cart.forEach(item => { %>
+          <div class="flex gap-3 py-4 border-b border-slate-100 last:border-0">
+            <img src="<%= item.image %>" alt="<%= item.name %>" loading="lazy" class="w-16 h-16 rounded-xl object-cover bg-slate-100 shrink-0 border border-slate-200/60">
+            <div class="flex-1 min-w-0">
+              <h4 class="text-sm font-bold text-slate-900 truncate"><%= item.name %></h4>
+              <p class="text-xs text-slate-500 mt-0.5">$<%= item.price.toLocaleString('es-CL') %> c/u</p>
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center border border-slate-200 rounded-lg bg-slate-50">
+                  <button type="button" aria-label="Disminuir cantidad de <%= item.name %>" data-drawer-qty="<%= item.id %>" data-next-qty="<%= item.quantity - 1 %>" class="px-2.5 py-1 text-xs text-slate-600 hover:text-emerald-800 font-bold cursor-pointer">-</button>
+                  <span class="px-2 text-xs font-bold text-slate-800"><%= item.quantity %></span>
+                  <button type="button" aria-label="Aumentar cantidad de <%= item.name %>" data-drawer-qty="<%= item.id %>" data-next-qty="<%= item.quantity + 1 %>" class="px-2.5 py-1 text-xs text-slate-600 hover:text-emerald-800 font-bold cursor-pointer">+</button>
                 </div>
+                <span class="text-sm font-extrabold text-emerald-800">$<%= (item.price * item.quantity).toLocaleString('es-CL') %></span>
               </div>
-            <% }) %>
-          <% } %>
-        </div>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
 
-        <!-- Pie del Drawer -->
-        <div id="drawer-cart-footer" class="border-t border-slate-200 p-6 bg-slate-50 <%= (!cart || cart.length === 0) ? 'hidden' : '' %>">
-          <div class="flex justify-between items-center mb-4">
-            <span class="text-sm font-semibold text-slate-600">Subtotal Estimado</span>
-            <span data-cart-total class="text-2xl font-black text-emerald-800">$<%= (cartTotal || 0).toLocaleString('es-CL') %></span>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <a href="/cart" class="text-center border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-bold py-3 rounded-xl text-sm transition">
-              Ver Carrito
-            </a>
-            <a href="/cart/checkout" class="text-center bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">
-              Finalizar Pedido
-            </a>
-          </div>
-        </div>
+    <div id="drawer-cart-footer" class="border-t border-slate-200 p-6 bg-slate-50 shrink-0 <%= (!cart || cart.length === 0) ? 'hidden' : '' %>">
+      <div class="flex justify-between items-center mb-4">
+        <span class="text-sm font-semibold text-slate-600">Subtotal Estimado</span>
+        <span data-cart-total class="text-2xl font-black text-emerald-800">$<%= (cartTotal || 0).toLocaleString('es-CL') %></span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <a href="/cart" class="text-center border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-bold py-3 rounded-xl text-sm transition">
+          Ver Carrito
+        </a>
+        <a href="/cart/checkout" class="text-center bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">
+          Finalizar Pedido
+        </a>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Toast Flotante -->
-  <div id="store-toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-3 transition-all duration-300 translate-y-4 opacity-0 pointer-events-none border border-slate-700">
+  <!-- Toast Flotante en Top Layer (Popover manual) -->
+  <div id="store-toast" popover="manual" role="status" class="fixed bottom-5 right-5 left-auto top-auto m-0 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-3 transition-all duration-300 translate-y-4 opacity-0 pointer-events-none border border-slate-700">
     <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs shrink-0">
-      <i class="fa-solid fa-check"></i>
+      <i class="fa-solid fa-check" aria-hidden="true"></i>
     </div>
     <span id="store-toast-text" class="text-sm font-semibold">Producto agregado</span>
     <button type="button" data-open-cart class="text-xs font-bold text-amber-300 hover:text-amber-200 underline ml-2 cursor-pointer">

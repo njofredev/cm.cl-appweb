@@ -1,65 +1,119 @@
-// Interactividad de la Tienda Comercial Melgarejo (Drawer, AJAX Cart, Filtros)
+// Interactividad de la Tienda Comercial Melgarejo (Modern Web Guidance)
 (function () {
   const formatCLP = (num) => '$' + Number(num || 0).toLocaleString('es-CL');
 
-  // Elementos del Drawer
-  const drawer = document.getElementById('cart-drawer');
-  const backdrop = document.getElementById('cart-backdrop');
-  const panel = document.getElementById('cart-panel');
+  // =========================================================================
+  // 1. Drawer Modal Nativo (<dialog id="cart-drawer">)
+  // =========================================================================
+  const cartDialog = document.getElementById('cart-drawer');
   const openBtns = document.querySelectorAll('[data-open-cart]');
   const closeBtns = document.querySelectorAll('[data-close-cart]');
 
-  function openDrawer() {
-    if (!drawer) return;
-    drawer.classList.remove('hidden');
-    requestAnimationFrame(() => {
-      backdrop.classList.remove('opacity-0');
-      panel.classList.remove('translate-x-full');
+  let supportsDisplayTransition;
+  function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+      return false;
+    }
+    const probe = document.createElement('div');
+    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = 'none';
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+    probe.remove();
+    return supportsDisplayTransition;
+  }
+
+  function supportsTopLayerExit() {
+    return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+  }
+
+  async function closeCartDialog() {
+    if (!cartDialog || !cartDialog.open) return;
+    if (!supportsTopLayerExit()) {
+      cartDialog.setAttribute('data-closing', '');
+      const animations = cartDialog.getAnimations({ subtree: true });
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((r) => setTimeout(r, 400))
+        ]);
+      }
+      if (!cartDialog.hasAttribute('data-closing')) return;
+      cartDialog.removeAttribute('data-closing');
+    }
+    cartDialog.close();
+  }
+
+  if (cartDialog) {
+    openBtns.forEach((btn) =>
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!cartDialog.open) cartDialog.showModal();
+      })
+    );
+
+    closeBtns.forEach((btn) => btn.addEventListener('click', closeCartDialog));
+
+    // Interceptar cancel (Esc / light dismiss) para animar salida donde falte overlay/display transition
+    cartDialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeCartDialog();
     });
-    document.body.style.overflow = 'hidden';
+
+    // Fallback de light-dismiss para navegadores sin closedby="any" (ej. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      cartDialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = outside(e, cartDialog);
+      });
+      cartDialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e, cartDialog)) closeCartDialog();
+      });
+    }
   }
 
-  function closeDrawer() {
-    if (!drawer) return;
-    backdrop.classList.add('opacity-0');
-    panel.classList.add('translate-x-full');
-    setTimeout(() => {
-      drawer.classList.add('hidden');
-      document.body.style.overflow = '';
-    }, 280);
-  }
-
-  openBtns.forEach((btn) => btn.addEventListener('click', (e) => {
-    e.preventDefault();
-    openDrawer();
-  }));
-  closeBtns.forEach((btn) => btn.addEventListener('click', closeDrawer));
-  if (backdrop) backdrop.addEventListener('click', closeDrawer);
-
-  // Toast Notification
+  // =========================================================================
+  // 2. Toast Notification
+  // =========================================================================
   let toastTimeout;
   function showToast(message) {
     const toast = document.getElementById('store-toast');
     const toastText = document.getElementById('store-toast-text');
     if (!toast || !toastText) return;
     toastText.textContent = message;
+    if (typeof toast.showPopover === 'function') {
+      try {
+        toast.showPopover();
+      } catch (_) {}
+    }
     toast.classList.remove('translate-y-4', 'opacity-0', 'pointer-events-none');
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => {
       toast.classList.add('translate-y-4', 'opacity-0', 'pointer-events-none');
+      if (typeof toast.hidePopover === 'function') {
+        setTimeout(() => {
+          try {
+            if (toast.matches(':popover-open')) toast.hidePopover();
+          } catch (_) {}
+        }, 300);
+      }
     }, 2800);
   }
 
-  // Renderizar contenido del Drawer con respuesta del servidor
+  // =========================================================================
+  // 3. Sincronización del Carrito AJAX
+  // =========================================================================
   function syncCartUI(data) {
     const badges = document.querySelectorAll('[data-cart-count]');
     badges.forEach((b) => {
       b.textContent = data.cartCount;
-      if (data.cartCount > 0) {
-        b.classList.remove('hidden');
-      } else {
-        b.classList.add('hidden');
-      }
+      b.classList.toggle('hidden', data.cartCount <= 0);
     });
 
     const navTotals = document.querySelectorAll('[data-cart-total]');
@@ -75,7 +129,7 @@
       drawerBody.innerHTML = `
         <div class="flex flex-col items-center justify-center h-full text-center py-12 px-4">
           <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-4">
-            <i class="fa-solid fa-basket-shopping"></i>
+            <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
           </div>
           <p class="font-bold text-slate-800 text-base">Tu carrito está vacío</p>
           <p class="text-slate-500 text-xs mt-1">Agrega productos del catálogo para armar tu pedido mayorista.</p>
@@ -97,9 +151,9 @@
           <p class="text-xs text-slate-500 mt-0.5">${formatCLP(item.price)} c/u</p>
           <div class="flex items-center justify-between mt-2">
             <div class="inline-flex items-center border border-slate-200 rounded-lg bg-slate-50">
-              <button type="button" data-drawer-qty="${item.id}" data-next-qty="${item.quantity - 1}" class="px-2 py-1 text-xs text-slate-600 hover:text-emerald-800 font-bold">-</button>
+              <button type="button" aria-label="Disminuir cantidad de ${item.name}" data-drawer-qty="${item.id}" data-next-qty="${item.quantity - 1}" class="px-2.5 py-1 text-xs text-slate-600 hover:text-emerald-800 font-bold cursor-pointer">-</button>
               <span class="px-2 text-xs font-bold text-slate-800">${item.quantity}</span>
-              <button type="button" data-drawer-qty="${item.id}" data-next-qty="${item.quantity + 1}" class="px-2 py-1 text-xs text-slate-600 hover:text-emerald-800 font-bold">+</button>
+              <button type="button" aria-label="Aumentar cantidad de ${item.name}" data-drawer-qty="${item.id}" data-next-qty="${item.quantity + 1}" class="px-2.5 py-1 text-xs text-slate-600 hover:text-emerald-800 font-bold cursor-pointer">+</button>
             </div>
             <span class="text-sm font-extrabold text-emerald-800">${formatCLP(item.price * item.quantity)}</span>
           </div>
@@ -110,7 +164,6 @@
       .join('');
   }
 
-  // Delegación para botones de +/- dentro del Drawer
   const drawerBody = document.getElementById('drawer-cart-items');
   if (drawerBody) {
     drawerBody.addEventListener('click', async (e) => {
@@ -121,10 +174,7 @@
       try {
         const res = await fetch('/cart/update', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ productId, quantity })
         });
         const data = await res.json();
@@ -135,7 +185,6 @@
     });
   }
 
-  // Interceptar formularios "Agregar al carrito" con clase .js-add-to-cart
   document.addEventListener('submit', async (e) => {
     const form = e.target.closest('.js-add-to-cart');
     if (!form) return;
@@ -145,7 +194,7 @@
     const originalHTML = submitBtn ? submitBtn.innerHTML : '';
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Agregando</span>';
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>Agregando</span>';
     }
 
     const formData = new FormData(form);
@@ -157,10 +206,7 @@
     try {
       const res = await fetch('/cart/add', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload)
       });
       const data = await res.json();
@@ -168,8 +214,8 @@
         syncCartUI(data);
         showToast(`Agregado: ${data.addedProduct || 'Producto al carrito'}`);
       }
-    } catch (err) {
-      form.submit(); // Fallback tradicional
+    } catch (_) {
+      form.submit();
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -178,7 +224,6 @@
     }
   });
 
-  // Controles de cantidad en tarjetas y detalle de producto
   document.addEventListener('click', (e) => {
     const qtyBtn = e.target.closest('[data-qty-step]');
     if (!qtyBtn) return;
@@ -186,11 +231,12 @@
     const wrapper = qtyBtn.closest('[data-qty-wrapper]');
     const input = wrapper ? wrapper.querySelector('input[name="quantity"]') : null;
     if (!input) return;
-    const nextVal = Math.max(1, (parseInt(input.value, 10) || 1) + step);
-    input.value = nextVal;
+    input.value = Math.max(1, (parseInt(input.value, 10) || 1) + step);
   });
 
-  // Filtros, búsqueda y ordenamiento del catálogo
+  // =========================================================================
+  // 4. Catálogo: Filtros, búsqueda y Dynamic Sort (moveBefore + View Transitions)
+  // =========================================================================
   const productGrid = document.getElementById('products-grid');
   if (productGrid) {
     const cards = Array.from(productGrid.querySelectorAll('[data-product-card]'));
@@ -199,6 +245,7 @@
     const sortSelect = document.getElementById('catalog-sort');
     const emptyState = document.getElementById('catalog-empty');
     const countLabel = document.getElementById('catalog-count');
+    const reorderStatus = document.getElementById('reorder-status');
 
     let activeCategory = 'Todos';
     let searchTerm = '';
@@ -215,12 +262,8 @@
         const matchesCategory = activeCategory === 'Todos' || cat === activeCategory;
         const matchesSearch = !term || name.includes(term) || sku.includes(term);
 
-        if (matchesCategory && matchesSearch) {
-          card.classList.remove('hidden');
-          visibleCount++;
-        } else {
-          card.classList.add('hidden');
-        }
+        card.classList.toggle('hidden', !(matchesCategory && matchesSearch));
+        if (matchesCategory && matchesSearch) visibleCount++;
       });
 
       if (countLabel) {
@@ -235,11 +278,16 @@
       btn.addEventListener('click', () => {
         activeCategory = btn.getAttribute('data-category-btn');
         categoryBtns.forEach((b) => {
-          b.classList.remove('bg-emerald-900', 'text-white', 'border-emerald-900', 'shadow-sm');
-          b.classList.add('bg-white', 'text-slate-600', 'border-slate-200', 'hover:border-emerald-700');
+          const isCurrent = b === btn;
+          b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+          b.classList.toggle('bg-emerald-900', isCurrent);
+          b.classList.toggle('text-white', isCurrent);
+          b.classList.toggle('border-emerald-900', isCurrent);
+          b.classList.toggle('shadow-sm', isCurrent);
+          b.classList.toggle('bg-white', !isCurrent);
+          b.classList.toggle('text-slate-600', !isCurrent);
+          b.classList.toggle('border-slate-200', !isCurrent);
         });
-        btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200', 'hover:border-emerald-700');
-        btn.classList.add('bg-emerald-900', 'text-white', 'border-emerald-900', 'shadow-sm');
         applyFilters();
       });
     });
@@ -254,6 +302,24 @@
       });
     });
 
+    function reorderGrid(container, orderedNodes) {
+      const move = Object.hasOwn(Element.prototype, 'moveBefore')
+        ? (node) => container.moveBefore(node, null)
+        : (node) => container.append(node);
+      for (const node of orderedNodes) move(node);
+    }
+
+    function reorderWithTransition(container, orderedNodes) {
+      const update = () => reorderGrid(container, orderedNodes);
+      if (container.startViewTransition) {
+        container.startViewTransition(update);
+      } else if (document.startViewTransition) {
+        document.startViewTransition(update);
+      } else {
+        update();
+      }
+    }
+
     if (sortSelect) {
       sortSelect.addEventListener('change', () => {
         const mode = sortSelect.value;
@@ -264,8 +330,92 @@
           if (mode === 'price-desc') return priceB - priceA;
           return parseInt(a.getAttribute('data-id'), 10) - parseInt(b.getAttribute('data-id'), 10);
         });
-        sorted.forEach((card) => productGrid.appendChild(card));
+        reorderWithTransition(productGrid, sorted);
+        if (reorderStatus) {
+          const label = sortSelect.options[sortSelect.selectedIndex]?.text || mode;
+          reorderStatus.textContent = `Catálogo ordenado por ${label}, ${sorted.length} productos.`;
+        }
       });
     }
+  }
+
+  // =========================================================================
+  // 5. Validación de Formularios con :user-invalid + Sincronización ARIA
+  // =========================================================================
+  const checkoutForm = document.getElementById('checkout-form');
+  if (checkoutForm) {
+    const linkError = (el, shown) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const announcer = document.createElement('div');
+    announcer.setAttribute('aria-live', 'polite');
+    announcer.classList.add('visually-hidden');
+    document.body.append(announcer);
+    let announceTimer;
+    let announcedField;
+
+    const spokenText = (node) => {
+      const copy = node.cloneNode(true);
+      copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+      copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(`${n.getAttribute('aria-label')}: `));
+      return copy.textContent.replace(/\s+/g, ' ').trim();
+    };
+
+    const announceError = (el) => {
+      const error = document.getElementById(el.dataset.error);
+      if (!error) return;
+      const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
+      clearTimeout(announceTimer);
+      announcer.textContent = '';
+      announcedField = el;
+      announceTimer = setTimeout(() => {
+        announcer.textContent = label + spokenText(error);
+      }, 500);
+    };
+
+    const flagged = new WeakSet();
+    const announced = new WeakSet();
+
+    const syncAria = (el, announce = false) => {
+      if (!el.matches?.('input, select, textarea')) return;
+      const invalid = el.matches(':user-invalid') || el.classList.contains('user-invalid-fallback');
+      if (invalid) {
+        if (announce && !announced.has(el)) {
+          announceError(el);
+          announced.add(el);
+        }
+        el.setAttribute('aria-invalid', 'true');
+        linkError(el, true);
+        flagged.add(el);
+      } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+        el.setAttribute('aria-invalid', 'false');
+        linkError(el, false);
+        flagged.delete(el);
+        announced.delete(el);
+        if (announcedField === el) {
+          clearTimeout(announceTimer);
+          announcer.textContent = '';
+        }
+      }
+    };
+
+    checkoutForm.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
+    checkoutForm.addEventListener('blur', (e) => syncAria(e.target, true), true);
+    checkoutForm.addEventListener('input', (e) => {
+      if (e.target.hasAttribute('aria-invalid')) syncAria(e.target);
+    });
+    checkoutForm.addEventListener('change', (e) => syncAria(e.target, true), true);
+    checkoutForm.addEventListener('invalid', (e) => {
+      announced.add(e.target);
+      syncAria(e.target);
+    }, true);
   }
 })();
