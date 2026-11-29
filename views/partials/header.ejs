@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <!-- Tailwind CSS CDN para diseño moderno sin compilaciones lentas -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-vh-100 min-h-screen">
+
+  <!-- Header / Navbar -->
+  <header class="bg-emerald-800 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <a href="/" class="flex items-center space-x-3">
+        <span class="text-2xl font-black tracking-wide text-amber-300">COMERCIAL MELGAREJO</span>
+      </a>
+
+      <div class="flex items-center space-x-6">
+        <a href="/" class="hover:text-amber-200 transition font-medium">Catálogo</a>
+        <a href="/cart" class="relative bg-emerald-900 hover:bg-emerald-950 px-4 py-2 rounded-full transition flex items-center space-x-2">
+          <i class="fa-solid fa-cart-shopping text-amber-300"></i>
+          <span class="font-bold">Carrito</span>
+          <% if (cartCount > 0) { %>
+            <span class="bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+              <%= cartCount %>
+            </span>
+          <% } %>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">

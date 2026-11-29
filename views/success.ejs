@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+<div class="max-w-2xl mx-auto bg-white p-8 sm:p-12 rounded-2xl border border-slate-200 shadow-md text-center">
+  <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+    <i class="fa-solid fa-circle-check"></i>
+  </div>
+
+  <h1 class="text-3xl font-extrabold text-slate-900 mb-2">¡Pedido Recibido con Éxito!</h1>
+  <p class="text-slate-600 mb-6">Gracias, <strong class="text-slate-900"><%= order.customerName %></strong>. Nos comunicaremos contigo para coordinar el pago y la entrega.</p>
+
+  <div class="bg-slate-50 p-6 rounded-xl text-left border border-slate-200 mb-8 space-y-3">
+    <div class="flex justify-between text-sm border-b pb-2">
+      <span class="text-slate-500">Fecha y Hora:</span>
+      <span class="font-medium text-slate-800"><%= order.date %></span>
+    </div>
+    <div class="flex justify-between text-sm border-b pb-2">
+      <span class="text-slate-500">Teléfono:</span>
+      <span class="font-medium text-slate-800"><%= order.customerPhone %></span>
+    </div>
+    <div class="flex justify-between text-sm border-b pb-2">
+      <span class="text-slate-500">Despacho a:</span>
+      <span class="font-medium text-slate-800"><%= order.customerAddress %></span>
+    </div>
+    <div class="flex justify-between items-center pt-2">
+      <span class="font-bold text-slate-800">Total a Pagar:</span>
+      <span class="text-2xl font-black text-emerald-700">$<%= order.total.toLocaleString('es-CL') %></span>
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row gap-4 justify-center">
+    <a href="/" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3 rounded-xl transition">
+      Volver a la Tienda
+    </a>
+    <a href="https://wa.me/569XXXXXXXX?text=Hola,%20acabo%20de%20hacer%20el%20pedido%20a%20nombre%20de%20<%= encodeURIComponent(order.customerName) %>" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center space-x-2">
+      <i class="fa-brands fa-whatsapp text-lg"></i>
+      <span>Avisar por WhatsApp</span>
+    </a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

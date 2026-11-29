@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+
+<h1 class="text-3xl font-extrabold text-slate-800 mb-8 flex items-center">
+  <i class="fa-solid fa-cart-shopping mr-3 text-emerald-700"></i>Tu Carrito de Compras
+</h1>
+
+<% if (cart.length === 0) { %>
+  <div class="bg-white rounded-2xl p-12 text-center border border-slate-200 shadow-sm max-w-lg mx-auto">
+    <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+      <i class="fa-solid fa-basket-shopping"></i>
+    </div>
+    <h3 class="text-xl font-bold text-slate-800 mb-2">Tu carrito está vacío</h3>
+    <p class="text-slate-500 text-sm mb-6">Explora nuestro catálogo mayorista y añade productos.</p>
+    <a href="/" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-6 py-2.5 rounded-xl transition inline-block">
+      Ir al Catálogo
+    </a>
+  </div>
+<% } else { %>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Lista de Items -->
+    <div class="lg:col-span-2 space-y-4">
+      <% cart.forEach(item => { %>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+          <div class="flex items-center space-x-4">
+            <img src="<%= item.image %>" alt="<%= item.name %>" class="w-16 h-16 rounded-lg object-cover bg-slate-100">
+            <div>
+              <h4 class="font-bold text-slate-900"><%= item.name %></h4>
+              <p class="text-xs text-slate-500">$<%= item.price.toLocaleString('es-CL') %> c/u</p>
+              <span class="text-xs font-semibold text-emerald-700">Cantidad: <%= item.quantity %></span>
+            </div>
+          </div>
+          <div class="flex items-center space-x-6">
+            <span class="font-extrabold text-slate-900">$<%= (item.price * item.quantity).toLocaleString('es-CL') %></span>
+            <form action="/cart/remove" method="POST">
+              <input type="hidden" name="productId" value="<%= item.id %>">
+              <button type="submit" class="text-red-500 hover:text-red-700 p-2 text-sm transition">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <!-- Resumen -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
+      <h3 class="text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">Resumen del Pedido</h3>
+      <div class="flex justify-between items-center mb-6">
+        <span class="text-slate-600 font-medium">Total Estimado</span>
+        <span class="text-3xl font-black text-emerald-700">$<%= total.toLocaleString('es-CL') %></span>
+      </div>
+      <a href="/cart/checkout" class="w-full block text-center bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow-md transition">
+        Continuar al Checkout
+      </a>
+      <a href="/" class="w-full block text-center text-slate-500 hover:text-slate-800 text-sm mt-3 font-medium">
+        ← Seguir comprando
+      </a>
+    </div>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>
