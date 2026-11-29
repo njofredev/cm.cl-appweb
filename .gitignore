@@ -16,6 +16,7 @@ logs/
 
 # Carpetas ignoradas
 LEGACY/
+scratch/
 .vscode/
 .idea/
 .DS_Store
