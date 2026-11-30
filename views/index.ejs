@@ -1,7 +1,76 @@
 <%- include('partials/header') %>
 
+<!-- Hero Section Mayorista Santiago -->
+<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-xl mb-8">
+  <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="relative z-10 px-6 py-10 sm:px-10 sm:py-12 lg:px-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+    <div class="max-w-2xl text-center lg:text-left">
+      <div class="inline-flex items-center space-x-2 bg-emerald-800/80 border border-emerald-700/80 rounded-full px-3.5 py-1 mb-4">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="text-xs font-bold tracking-wide uppercase text-amber-300">Distribuidora Mayorista Santiago RM</span>
+      </div>
+      
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+        Abastece tu negocio al <span class="text-amber-300">mejor precio</span> por mayor y detalle
+      </h1>
+      
+      <p class="text-emerald-100/90 mt-3.5 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+        Precios especiales en Unidades, Packs y Displays cerrados. Abastecimiento directo para almacenes, botillerías y minimarkets con despacho coordinado en Santiago.
+      </p>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+        <a href="#catalogo-seccion" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-6 py-3 rounded-xl shadow-md transition flex items-center justify-center space-x-2">
+          <span>Ver Catálogo de Productos</span>
+          <i class="fa-solid fa-arrow-down text-sm"></i>
+        </a>
+        <a href="/descargar-lista-precios" download class="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3 rounded-xl backdrop-blur-xs transition flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-file-excel text-amber-300"></i>
+          <span>Descargar Lista Excel (.csv)</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tarjetas informativas de confianza -->
+    <div class="grid grid-cols-2 gap-3 w-full lg:w-auto lg:min-w-[340px]">
+      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+        <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2">
+          <i class="fa-solid fa-boxes-packing text-sm"></i>
+        </div>
+        <p class="font-bold text-sm text-white">Precios Escalonados</p>
+        <p class="text-xs text-emerald-100/75 mt-0.5">Unidad, Pack y Display</p>
+      </div>
+
+      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+        <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2">
+          <i class="fa-solid fa-file-invoice-dollar text-sm"></i>
+        </div>
+        <p class="font-bold text-sm text-white">Factura o Boleta</p>
+        <p class="text-xs text-emerald-100/75 mt-0.5">Para negocios y empresas</p>
+      </div>
+
+      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+        <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2">
+          <i class="fa-solid fa-truck-fast text-sm"></i>
+        </div>
+        <p class="font-bold text-sm text-white">Despacho en RM</p>
+        <p class="text-xs text-emerald-100/75 mt-0.5">Gratis desde $50.000</p>
+      </div>
+
+      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+        <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+        </div>
+        <p class="font-bold text-sm text-white">Atención Directa</p>
+        <p class="text-xs text-emerald-100/75 mt-0.5">Venta rápida por WhatsApp</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Banner Superior: Barra de Progreso Despacho Santiago -->
-<div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs mb-8">
+<div id="catalogo-seccion" class="scroll-mt-20 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs mb-8">
   <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-2.5">
     <div class="flex items-center space-x-2.5">
       <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-black">
