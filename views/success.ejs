@@ -5,20 +5,36 @@
     <i class="fa-solid fa-circle-check"></i>
   </div>
 
-  <span class="inline-block bg-emerald-50 text-emerald-800 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-    Orden #<%= order.code %>
+  <span class="inline-block bg-emerald-50 text-emerald-800 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
+    Orden de Compra #<%= order.code %>
   </span>
 
-  <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">¡Pedido Recibido con Éxito!</h1>
-  <p class="text-slate-600 text-sm sm:text-base mb-8">
-    Gracias, <strong class="text-slate-900"><%= order.customerName %></strong>. Hemos registrado tu solicitud y coordinaremos el pago y despacho a la brevedad.
+  <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">¡Pedido Mayorista Recibido!</h1>
+  <p class="text-slate-600 text-sm sm:text-base mb-6">
+    Gracias, <strong class="text-slate-900"><%= order.customerName %></strong> <%= order.businessName ? '(' + order.businessName + ')' : '' %>. Tu solicitud ha sido registrada en el sistema de Comercial Melgarejo.
   </p>
 
-  <div class="bg-slate-50 p-6 rounded-2xl text-left border border-slate-200/80 mb-8 space-y-3 text-sm">
-    <div class="flex justify-between border-b border-slate-200/70 pb-2.5">
-      <span class="text-slate-500">Fecha y Hora:</span>
-      <span class="font-semibold text-slate-800"><%= order.date %></span>
+  <!-- Botón WhatsApp Destacado -->
+  <div class="mb-8 p-5 rounded-2xl bg-emerald-950 text-white shadow-lg text-left">
+    <div class="flex items-start gap-4">
+      <div class="w-12 h-12 rounded-xl bg-emerald-800 text-amber-300 flex items-center justify-center text-2xl shrink-0">
+        <i class="fa-brands fa-whatsapp"></i>
+      </div>
+      <div class="flex-1">
+        <h3 class="font-extrabold text-base text-white">Confirma y despacha más rápido vía WhatsApp</h3>
+        <p class="text-xs text-emerald-100/80 mt-1">Envía el detalle pre-cargado a nuestro equipo comercial para coordinar inmediatamente la factura, pago y horario de reparto en tu comuna.</p>
+        <div class="mt-4">
+          <a href="<%= order.waUrl %>" target="_blank" class="inline-flex items-center space-x-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black px-6 py-3 rounded-xl shadow-md transition text-sm">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Enviar Pedido a WhatsApp Comercial</span>
+          </a>
+        </div>
+      </div>
     </div>
+  </div>
+
+  <!-- Resumen de Orden -->
+  <div class="bg-slate-50 p-6 rounded-2xl text-left border border-slate-200/80 mb-8 space-y-3 text-sm">
     <div class="flex justify-between border-b border-slate-200/70 pb-2.5">
       <span class="text-slate-500">Documento:</span>
       <span class="font-semibold text-slate-800"><%= order.docType %> (<%= order.customerRut %>)</span>
@@ -28,26 +44,22 @@
       <span class="font-semibold text-slate-800"><%= order.deliveryMethod %></span>
     </div>
     <div class="flex justify-between border-b border-slate-200/70 pb-2.5">
-      <span class="text-slate-500">Teléfono:</span>
-      <span class="font-semibold text-slate-800"><%= order.customerPhone %></span>
+      <span class="text-slate-500">Comuna:</span>
+      <span class="font-semibold text-slate-800"><%= order.comuna %></span>
     </div>
     <div class="flex justify-between border-b border-slate-200/70 pb-2.5 gap-4">
       <span class="text-slate-500 shrink-0">Dirección:</span>
       <span class="font-semibold text-slate-800 text-right"><%= order.customerAddress %></span>
     </div>
     <div class="flex justify-between items-baseline pt-2">
-      <span class="font-extrabold text-slate-900 text-base">Total a Pagar:</span>
-      <span class="text-2xl font-black text-emerald-900">$<%= order.total.toLocaleString('es-CL') %></span>
+      <span class="font-extrabold text-slate-900 text-base">Total a Facturar / Pagar:</span>
+      <span class="text-2xl font-black text-emerald-900">$<%= order.total.toLocaleString('es-CL') %> CLP</span>
     </div>
   </div>
 
-  <div class="flex flex-col sm:flex-row gap-3 justify-center">
-    <a href="/" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-3.5 rounded-xl transition">
-      Volver a la Tienda
-    </a>
-    <a href="https://wa.me/569XXXXXXXX?text=<%= encodeURIComponent(`Hola Comercial Melgarejo, acabo de enviar el pedido #${order.code} a nombre de ${order.customerName} por un total de $${order.total.toLocaleString('es-CL')}.`) %>" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition flex items-center justify-center space-x-2">
-      <i class="fa-brands fa-whatsapp text-lg"></i>
-      <span>Confirmar por WhatsApp</span>
+  <div class="text-center">
+    <a href="/" class="text-sm font-bold text-emerald-800 hover:underline">
+      ← Volver al Catálogo de Productos
     </a>
   </div>
 </div>

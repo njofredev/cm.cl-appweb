@@ -1,239 +1,199 @@
 <%- include('partials/header') %>
 
-<!-- Hero Section -->
-<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800 text-white shadow-xl mb-8">
-  <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-  <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
-
-  <div class="relative z-10 px-6 py-10 sm:px-10 sm:py-14 lg:px-14 flex flex-col lg:flex-row items-center justify-between gap-10">
-    <div class="max-w-2xl text-center lg:text-left">
-      <div class="inline-flex items-center space-x-2 bg-emerald-800/80 border border-emerald-700/80 rounded-full px-3.5 py-1 mb-5">
-        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-        <span class="text-xs font-bold tracking-wide uppercase text-amber-300">Precios Mayoristas &amp; Detalle</span>
+<!-- Banner Superior: Barra de Progreso Despacho Santiago -->
+<div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs mb-8">
+  <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-2.5">
+    <div class="flex items-center space-x-2.5">
+      <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-black">
+        <i class="fa-solid fa-truck-fast"></i>
       </div>
-      
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
-        Abastece tu negocio con <span class="text-amber-300">stock directo</span> y entrega rápida
-      </h1>
-      
-      <p class="text-emerald-100/90 mt-4 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
-        Encuentra abarrotes, aceites, granos, harinas y bebidas en formatos de alta rotación. Compra online en minutos y coordina despacho o retiro.
-      </p>
-
-      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-        <a href="#catalogo" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-7 py-3.5 rounded-xl shadow-lg transition flex items-center justify-center space-x-2">
-          <span>Explorar Catálogo</span>
-          <i class="fa-solid fa-arrow-down text-sm" aria-hidden="true"></i>
-        </a>
-        <button type="button" data-open-cart class="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-3.5 rounded-xl backdrop-blur-xs transition flex items-center justify-center space-x-2 cursor-pointer">
-          <i class="fa-solid fa-bag-shopping text-amber-300" aria-hidden="true"></i>
-          <span>Revisar Mi Pedido</span>
-        </button>
+      <div>
+        <p data-shipping-text class="text-xs sm:text-sm font-medium text-slate-700">
+          <% if (cartTotal >= shipping.freeShippingThreshold) { %>
+            <span class="text-emerald-700 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>¡Felicidades! Tienes Despacho Gratis en Santiago</span>
+          <% } else { %>
+            Te faltan <strong>$<%= Math.max(0, shipping.freeShippingThreshold - cartTotal).toLocaleString('es-CL') %></strong> para <span class="text-emerald-700 font-bold">Despacho Gratis en RM</span>
+          <% } %>
+        </p>
+        <span class="text-[11px] text-slate-400">Despacho mínimo para pedidos: $<%= shipping.minOrder.toLocaleString('es-CL') %> CLP</span>
       </div>
     </div>
 
-    <div class="grid grid-cols-2 gap-3.5 w-full lg:w-auto lg:min-w-[340px]">
-      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-        <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2.5">
-          <i class="fa-solid fa-boxes-packing" aria-hidden="true"></i>
-        </div>
-        <p class="font-bold text-sm text-white">Formato Mayorista</p>
-        <p class="text-xs text-emerald-100/75 mt-0.5">Sacos, cajas y packs cerrados</p>
-      </div>
-      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-        <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2.5">
-          <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
-        </div>
-        <p class="font-bold text-sm text-white">Boleta o Factura</p>
-        <p class="text-xs text-emerald-100/75 mt-0.5">Documentación al día</p>
-      </div>
-      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-        <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2.5">
-          <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
-        </div>
-        <p class="font-bold text-sm text-white">Despacho Ágil</p>
-        <p class="text-xs text-emerald-100/75 mt-0.5">Envíos y retiro en local</p>
-      </div>
-      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-        <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2.5">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-        </div>
-        <p class="font-bold text-sm text-white">Atención Directa</p>
-        <p class="text-xs text-emerald-100/75 mt-0.5">Seguimiento personalizado</p>
-      </div>
-    </div>
+    <!-- Botón Descargar Lista CSV -->
+    <a href="/descargar-lista-precios" download class="inline-flex items-center space-x-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl border border-slate-200 transition">
+      <i class="fa-solid fa-file-excel text-emerald-700"></i>
+      <span>Descargar Lista de Precios (.csv)</span>
+    </a>
   </div>
-</section>
 
-<!-- Buscador móvil -->
-<div class="md:hidden mb-5">
-  <div class="relative">
-    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm" aria-hidden="true"></i>
-    <input
-      type="search"
-      data-catalog-search
-      aria-label="Buscar productos o SKU"
-      placeholder="Buscar productos o SKU..."
-      class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-emerald-700 focus:outline-none shadow-xs"
-    >
+  <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+    <div data-shipping-progress class="bg-emerald-600 h-2.5 rounded-full transition-all duration-500" style="width: <%= Math.min(100, Math.round((cartTotal / shipping.freeShippingThreshold) * 100)) %>%"></div>
   </div>
 </div>
 
-<!-- Sección Catálogo -->
-<section id="catalogo" class="scroll-mt-20">
-  
-  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-    <div>
-      <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Stock Disponible</span>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5 flex items-center gap-3">
-        <span>Catálogo de Productos</span>
-        <span id="catalog-count" class="text-xs font-bold bg-slate-200/80 text-slate-600 px-2.5 py-1 rounded-full">
-          <%= products.length %> productos
+<!-- Selector de Vistas y Controles de Catálogo -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+  <div>
+    <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Abastecimiento Mayorista</span>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Catálogo de Productos</h1>
+  </div>
+
+  <!-- Switch: Cuadrícula vs. Pedido Rápido (Modo Almacenero) -->
+  <div class="flex items-center space-x-2 bg-slate-200/80 p-1 rounded-xl self-start md:self-auto">
+    <button type="button" data-view-mode="grid" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 bg-emerald-900 text-white shadow-xs cursor-pointer">
+      <i class="fa-solid fa-table-cells-large"></i>
+      <span>Cuadrícula</span>
+    </button>
+    <button type="button" data-view-mode="quick" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 bg-white text-slate-600 hover:text-slate-900 cursor-pointer">
+      <i class="fa-solid fa-list-check text-amber-500"></i>
+      <span>Pedido Rápido (Almacenero)</span>
+    </button>
+  </div>
+</div>
+
+<!-- VISTA 1: Cuadrícula Tradicional con Selector de Formato -->
+<div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  <% products.forEach((product, idx) => { 
+    const defaultFormat = product.formats[0];
+  %>
+    <article
+      data-product-card
+      data-id="<%= product.id %>"
+      data-name="<%= product.name %>"
+      data-sku="<%= product.sku %>"
+      data-category="<%= product.category %>"
+      class="product-card bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl overflow-hidden flex flex-col"
+    >
+      <a href="/producto/<%= product.id %>" class="block relative h-52 bg-white border-b border-slate-100 overflow-hidden group p-4 flex items-center justify-center">
+        <img
+          src="<%= product.image %>"
+          alt="<%= product.name %>"
+          width="600"
+          height="400"
+          <% if (idx < 2) { %>fetchpriority="high"<% } else { %>loading="lazy"<% } %>
+          style="view-transition-name: product-img-<%= product.id %>"
+          class="w-full h-full object-contain group-hover:scale-105 transition duration-500"
+        >
+        <span class="absolute top-3 right-3 bg-slate-100/95 text-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-200">
+          <%= product.category %>
         </span>
-      </h2>
-    </div>
+      </a>
 
-    <div class="flex items-center space-x-2">
-      <label for="catalog-sort" class="text-xs font-semibold text-slate-500">Ordenar:</label>
-      <select id="catalog-sort" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:border-emerald-700 focus:outline-none shadow-xs">
-        <option value="default">Destacados</option>
-        <option value="price-asc">Menor precio</option>
-        <option value="price-desc">Mayor precio</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- Región de estado accesible para ordenamiento -->
-  <p id="reorder-status" role="status" class="visually-hidden"></p>
-
-  <!-- Pills de Categorías -->
-  <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar" role="group" aria-label="Filtrar por categoría">
-    <% categories.forEach((cat, idx) => { %>
-      <button
-        type="button"
-        data-category-btn="<%= cat %>"
-        aria-pressed="<%= idx === 0 ? 'true' : 'false' %>"
-        class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition whitespace-nowrap cursor-pointer <%= idx === 0 ? 'bg-emerald-900 text-white border-emerald-900 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-700' %>"
-      >
-        <%= cat %>
-      </button>
-    <% }) %>
-  </div>
-
-  <!-- Grid de Productos -->
-  <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-    <% products.forEach((product, idx) => { 
-      const discount = product.oldPrice ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) : 0;
-      const isPriorityImage = idx < 2;
-    %>
-      <article
-        data-product-card
-        data-id="<%= product.id %>"
-        data-name="<%= product.name %>"
-        data-sku="<%= product.sku %>"
-        data-category="<%= product.category %>"
-        data-price="<%= product.price %>"
-        class="product-card bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl overflow-hidden flex flex-col"
-      >
-        <a href="/producto/<%= product.id %>" class="block relative h-52 bg-white border-b border-slate-100 overflow-hidden group p-4">
-          <img
-            src="<%= product.image %>"
-            alt="<%= product.name %>"
-            width="800"
-            height="520"
-            <% if (isPriorityImage) { %>fetchpriority="high"<% } else { %>loading="lazy"<% } %>
-            style="view-transition-name: product-img-<%= product.id %>"
-            class="w-full h-full object-contain group-hover:scale-105 transition duration-500"
-          >
-
-          <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-            <% if (product.badge) { %>
-              <span class="bg-emerald-900/95 text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-xs">
-                <%= product.badge %>
-              </span>
-            <% } %>
-          </div>
-
-          <span class="absolute top-3 right-3 bg-slate-100/95 text-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-200/80">
-            <%= product.category %>
-          </span>
-        </a>
-
-        <div class="p-5 flex-grow flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold mb-1">
-              <span>SKU: <%= product.sku %></span>
-              <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md"><%= product.unit %></span>
-            </div>
-
-            <a href="/producto/<%= product.id %>" class="block group">
-              <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-emerald-800 transition leading-snug">
-                <%= product.name %>
-              </h3>
-            </a>
-
-            <p class="text-slate-500 text-xs mt-2 line-clamp-2 leading-relaxed">
-              <%= product.description %>
-            </p>
-          </div>
-
-          <div class="mt-5 pt-4 border-t border-slate-100">
-            <div class="flex items-baseline justify-between mb-2.5">
-              <div>
-                <span class="text-[11px] font-semibold text-slate-400 block">Precio Unidad</span>
-                <div class="flex items-baseline gap-1">
-                  <span class="text-2xl font-black text-emerald-900">$<%= product.price.toLocaleString('es-CL') %></span>
-                  <span class="text-[11px] font-semibold text-slate-400">CLP</span>
-                </div>
-              </div>
-              <a href="/producto/<%= product.id %>" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 underline">
-                Ver detalle
-              </a>
-            </div>
-
-            <!-- Precios Pack y Display -->
-            <div class="flex flex-wrap gap-1.5 mb-3.5">
-              <% if (product.packLabel) { %>
-                <span class="inline-flex items-center text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded-md">
-                  Pack: <%= product.packLabel %>
-                </span>
-              <% } %>
-              <% if (product.displayPrice) { %>
-                <span class="inline-flex items-center text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/80 px-2 py-0.5 rounded-md">
-                  Display: $<%= product.displayPrice.toLocaleString('es-CL') %> c/u
-                </span>
-              <% } %>
-            </div>
-
-            <form action="/cart/add" method="POST" class="js-add-to-cart flex items-center gap-2">
-              <input type="hidden" name="productId" value="<%= product.id %>">
-              
-              <div data-qty-wrapper class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50 h-10 shrink-0">
-                <button type="button" aria-label="Disminuir cantidad" data-qty-step="-1" class="px-2.5 h-full text-slate-600 hover:text-emerald-800 font-bold text-sm cursor-pointer">-</button>
-                <input type="number" aria-label="Cantidad" name="quantity" value="1" min="1" class="w-9 text-center bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none">
-                <button type="button" aria-label="Aumentar cantidad" data-qty-step="1" class="px-2.5 h-full text-slate-600 hover:text-emerald-800 font-bold text-sm cursor-pointer">+</button>
-              </div>
-
-              <button type="submit" class="flex-1 h-10 bg-emerald-800 hover:bg-emerald-900 text-white px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center space-x-2 shadow-xs cursor-pointer">
-                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                <span>Agregar</span>
-              </button>
-            </form>
-          </div>
+      <div class="p-5 flex-grow flex flex-col justify-between">
+        <div>
+          <span class="text-[11px] text-slate-400 font-semibold block mb-1">SKU: <%= product.sku %></span>
+          <a href="/producto/<%= product.id %>" class="block">
+            <h3 class="text-base font-extrabold text-slate-900 hover:text-emerald-800 transition"><%= product.name %></h3>
+          </a>
+          <p class="text-xs text-slate-500 mt-1 line-clamp-2"><%= product.description %></p>
         </div>
-      </article>
-    <% }) %>
-  </div>
 
-  <!-- Estado vacío al filtrar -->
-  <div id="catalog-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center mt-6">
-    <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <form action="/cart/add" method="POST" class="js-add-to-cart mt-4 pt-4 border-t border-slate-100">
+          <input type="hidden" name="productId" value="<%= product.id %>">
+          <input type="hidden" name="formatKey" value="<%= defaultFormat.key %>">
+
+          <!-- Selector de Modalidad (Unidad / Pack / Display) -->
+          <div class="mb-3">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Modalidad de compra:</label>
+            <select data-format-select class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:bg-white focus:border-emerald-700 focus:outline-none cursor-pointer">
+              <% product.formats.forEach(f => { %>
+                <option value="<%= f.key %>" data-price="<%= f.price %>">
+                  <%= f.label %> — $<%= f.price.toLocaleString('es-CL') %> <%= f.savings ? '(' + f.savings + ')' : '' %>
+                </option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-[10px] text-slate-400 font-bold uppercase">Precio Formato</span>
+              <p data-card-price class="text-2xl font-black text-emerald-900">$<%= defaultFormat.price.toLocaleString('es-CL') %></p>
+            </div>
+            <a href="/producto/<%= product.id %>" class="text-xs font-bold text-emerald-700 hover:underline">Ficha completa →</a>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div data-qty-wrapper class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50 h-10 shrink-0">
+              <button type="button" data-qty-step="-1" class="px-2.5 h-full text-slate-600 hover:text-emerald-800 font-bold text-sm cursor-pointer">-</button>
+              <input type="number" name="quantity" value="1" min="1" class="w-9 text-center bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none">
+              <button type="button" data-qty-step="1" class="px-2.5 h-full text-slate-600 hover:text-emerald-800 font-bold text-sm cursor-pointer">+</button>
+            </div>
+
+            <button type="submit" class="flex-1 h-10 bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 rounded-xl text-xs sm:text-sm transition flex items-center justify-center space-x-1.5 shadow-xs cursor-pointer">
+              <i class="fa-solid fa-cart-plus"></i>
+              <span>Agregar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </article>
+  <% }) %>
+</div>
+
+<!-- VISTA 2: Pedido Rápido (Modo Almacenero B2B) -->
+<div id="quick-order-view" class="hidden bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+  <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+    <div>
+      <h3 class="font-extrabold text-slate-900 text-sm">Planilla de Compra Directa para Comerciantes</h3>
+      <p class="text-xs text-slate-500">Agrega múltiples formatos rápidamente directo a tu pedido.</p>
     </div>
-    <h3 class="text-lg font-bold text-slate-800">No encontramos productos</h3>
-    <p class="text-sm text-slate-500 mt-1">Intenta con otro término de búsqueda o selecciona "Todos" en categorías.</p>
   </div>
 
-</section>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs sm:text-sm">
+      <thead class="bg-slate-100 text-slate-600 font-bold text-xs uppercase border-b border-slate-200">
+        <tr>
+          <th class="py-3 px-4">Producto</th>
+          <th class="py-3 px-4">Modalidad / Formato</th>
+          <th class="py-3 px-4">Precio</th>
+          <th class="py-3 px-4 text-center">Cantidad</th>
+          <th class="py-3 px-4 text-right">Acción</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <% products.forEach(p => { %>
+          <% p.formats.forEach(f => { %>
+            <tr data-quick-row data-name="<%= p.name %>" data-sku="<%= p.sku %>" class="hover:bg-slate-50/80 transition">
+              <td class="py-3 px-4">
+                <div class="flex items-center space-x-3">
+                  <img src="<%= p.image %>" alt="<%= p.name %>" class="w-10 h-10 object-contain p-0.5 bg-slate-50 border border-slate-200 rounded-lg">
+                  <div>
+                    <span class="font-bold text-slate-900 block leading-tight"><%= p.name %></span>
+                    <span class="text-[11px] text-slate-400 font-semibold">SKU: <%= p.sku %></span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-4">
+                <span class="font-bold text-slate-800"><%= f.label %></span>
+                <% if (f.savings) { %>
+                  <span class="block text-[11px] text-emerald-700 font-semibold"><%= f.savings %></span>
+                <% } %>
+              </td>
+              <td class="py-3 px-4">
+                <span class="text-base font-black text-emerald-900">$<%= f.price.toLocaleString('es-CL') %></span>
+              </td>
+              <td class="py-3 px-4 text-center">
+                <form action="/cart/add" method="POST" class="js-add-to-cart inline-flex items-center gap-2">
+                  <input type="hidden" name="productId" value="<%= p.id %>">
+                  <input type="hidden" name="formatKey" value="<%= f.key %>">
+                  <div data-qty-wrapper class="inline-flex items-center border border-slate-300 rounded-lg bg-white h-8">
+                    <button type="button" data-qty-step="-1" class="px-2 text-slate-600 hover:text-emerald-900 font-bold">-</button>
+                    <input type="number" name="quantity" value="1" min="1" class="w-8 text-center text-xs font-extrabold focus:outline-none">
+                    <button type="button" data-qty-step="1" class="px-2 text-slate-600 hover:text-emerald-900 font-bold">+</button>
+                  </div>
+              </td>
+              <td class="py-3 px-4 text-right">
+                  <button type="submit" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition cursor-pointer">
+                    + Añadir
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 <%- include('partials/footer') %>

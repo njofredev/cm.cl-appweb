@@ -1,136 +1,130 @@
 <%- include('partials/header') %>
 
 <div class="mb-8">
-  <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Paso Final</span>
-  <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Finalizar Pedido</h1>
+  <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Abastecimiento Comercial</span>
+  <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Finalizar Pedido Mayorista</h1>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
   <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs">
-    <h2 class="text-lg font-extrabold text-slate-900 mb-5 pb-3 border-b border-slate-100">
-      Datos de Facturación y Entrega
+    <h2 class="text-lg font-extrabold text-slate-900 mb-5 pb-3 border-b border-slate-100 flex items-center justify-between">
+      <span>Datos del Negocio y Entrega</span>
+      <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Santiago RM</span>
     </h2>
 
     <form id="checkout-form" action="/cart/checkout" method="POST" class="space-y-5">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label for="docType" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Tipo de Documento</label>
+          <label for="docType" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Documento Tributario</label>
           <select id="docType" name="docType" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white">
+            <option value="Factura">Factura Electrónica (Negocio / Empresa)</option>
             <option value="Boleta">Boleta Electrónica</option>
-            <option value="Factura">Factura Electrónica (Empresa)</option>
           </select>
         </div>
 
         <div>
-          <label for="customerRut" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">RUT</label>
-          <span id="rut-hint" class="field-hint">Opcional para boleta. Formato: 12.345.678-9</span>
+          <label for="customerRut" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">RUT Empresa o Personal *</label>
           <input
             id="customerRut"
             type="text"
             name="customerRut"
-            aria-describedby="rut-hint"
-            placeholder="12.345.678-9"
+            required
+            placeholder="76.123.456-7"
             class="store-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none"
           >
         </div>
       </div>
 
-      <div>
-        <label for="customerName" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Nombre Completo o Razón Social *</label>
-        <span id="name-hint" class="field-hint">Ingresa tu nombre completo o el nombre de tu empresa.</span>
-        <input
-          id="customerName"
-          type="text"
-          name="customerName"
-          required
-          minlength="2"
-          autocomplete="name"
-          aria-describedby="name-hint"
-          data-error="name-error"
-          placeholder="Ej: Juan Pérez o Comercializadora SpA"
-          class="store-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none"
-        >
-        <div id="name-error" class="field-error">
-          <span role="img" aria-label="Error">❌</span> Por favor ingresa tu nombre o razón social.
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="customerName" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Nombre de Contacto *</label>
+          <input
+            id="customerName"
+            type="text"
+            name="customerName"
+            required
+            placeholder="Juan Pérez"
+            class="store-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+          >
+        </div>
+
+        <div>
+          <label for="businessName" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Nombre de Fantasía o Almacén</label>
+          <input
+            id="businessName"
+            type="text"
+            name="businessName"
+            placeholder="Minimarket El Esfuerzo"
+            class="store-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+          >
         </div>
       </div>
       
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label for="customerPhone" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Teléfono / WhatsApp *</label>
-          <span id="phone-hint" class="field-hint">Incluye código de área o celular (ej: +56 9 1234 5678).</span>
+          <label for="customerPhone" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">WhatsApp / Teléfono *</label>
           <input
             id="customerPhone"
             type="tel"
             name="customerPhone"
             required
-            autocomplete="tel"
-            inputmode="tel"
-            aria-describedby="phone-hint"
-            data-error="phone-error"
             placeholder="+56 9 1234 5678"
             class="store-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none"
           >
-          <div id="phone-error" class="field-error">
-            <span role="img" aria-label="Error">❌</span> Ingresa un teléfono de contacto válido.
-          </div>
         </div>
-
         <div>
           <label for="customerEmail" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Correo Electrónico *</label>
-          <span id="email-hint" class="field-hint">Formato: correo@ejemplo.cl</span>
           <input
             id="customerEmail"
             type="email"
             name="customerEmail"
             required
-            autocomplete="email"
-            aria-describedby="email-hint"
-            data-error="email-error"
-            placeholder="contacto@ejemplo.cl"
+            placeholder="contacto@almacen.cl"
             class="store-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none"
           >
-          <div id="email-error" class="field-error">
-            <span role="img" aria-label="Error">❌</span> Ingresa un correo en formato nombre@dominio.cl.
-          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="deliveryMethod" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Modalidad de Despacho</label>
+          <select id="deliveryMethod" name="deliveryMethod" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white">
+            <option value="Despacho a local / domicilio">Despacho directo a local o domicilio</option>
+            <option value="Retiro en bodega">Retiro directo en bodega (Gratis)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="comuna" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Comuna de Entrega (Santiago RM)</label>
+          <select id="comuna" name="comuna" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white">
+            <% comunas.forEach(c => { %>
+              <option value="<%= c %>"><%= c %></option>
+            <% }) %>
+          </select>
         </div>
       </div>
 
       <div>
-        <label for="deliveryMethod" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Modalidad de Entrega</label>
-        <select id="deliveryMethod" name="deliveryMethod" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white">
-          <option value="Despacho a domicilio / local">Despacho a domicilio o local comercial</option>
-          <option value="Retiro en bodega">Retiro directo en bodega</option>
-        </select>
-      </div>
-
-      <div>
-        <label for="customerAddress" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Dirección de Despacho y Comuna *</label>
-        <span id="address-hint" class="field-hint">Indica calle, número, comuna y referencias de entrega.</span>
+        <label for="customerAddress" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Dirección de Despacho *</label>
         <textarea
           id="customerAddress"
           name="customerAddress"
           rows="2"
           required
-          autocomplete="street-address"
-          aria-describedby="address-hint"
-          data-error="address-error"
-          placeholder="Calle, número, comuna y referencias de entrega..."
+          placeholder="Calle, número de local, intersección o referencias..."
           class="store-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none"
         ></textarea>
-        <div id="address-error" class="field-error">
-          <span role="img" aria-label="Error">❌</span> Ingresa la dirección completa para el despacho o retiro.
-        </div>
       </div>
 
       <div>
-        <label for="notes" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Notas del Pedido (Opcional)</label>
-        <input id="notes" type="text" name="notes" placeholder="Horario preferido de entrega, indicaciones..." class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+        <label for="notes" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Horario preferido o indicaciones de descarga</label>
+        <input id="notes" type="text" name="notes" placeholder="Ej: Recibir en horario de mañana antes de las 13:00 hrs..." class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
       </div>
 
       <div class="pt-3">
-        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-4 rounded-xl shadow-lg transition text-base cursor-pointer">
-          Confirmar y Enviar Pedido
+        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 rounded-xl shadow-lg transition text-base flex items-center justify-center space-x-2 cursor-pointer">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Confirmar y Enviar Pedido Mayorista</span>
         </button>
       </div>
     </form>
@@ -138,23 +132,37 @@
 
   <!-- Resumen Lateral -->
   <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs h-fit sticky top-24">
-    <h3 class="text-lg font-extrabold text-slate-900 mb-4 pb-3 border-b border-slate-100">
-      Resumen (<%= cartCount %> unid.)
+    <h3 class="text-base font-extrabold text-slate-900 mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+      <span>Resumen del Pedido</span>
+      <span class="text-xs text-slate-500 font-semibold"><%= cartCount %> items</span>
     </h3>
-    <div class="space-y-3 mb-6 max-h-72 overflow-y-auto pr-1">
+
+    <div class="space-y-3 mb-5 max-h-72 overflow-y-auto pr-1">
       <% cart.forEach(item => { %>
-        <div class="flex items-center justify-between gap-3 text-sm">
+        <div class="flex items-start justify-between gap-3 text-xs sm:text-sm">
           <div class="min-w-0">
-            <p class="font-bold text-slate-800 truncate"><%= item.name %></p>
-            <p class="text-xs text-slate-400"><%= item.quantity %> x $<%= item.price.toLocaleString('es-CL') %></p>
+            <p class="font-bold text-slate-900 truncate"><%= item.name %></p>
+            <span class="text-[11px] text-emerald-800 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded"><%= item.formatLabel %></span>
+            <p class="text-[11px] text-slate-400 mt-0.5"><%= item.quantity %> x $<%= item.price.toLocaleString('es-CL') %></p>
           </div>
-          <span class="font-bold text-slate-900 shrink-0">$<%= (item.price * item.quantity).toLocaleString('es-CL') %></span>
+          <span class="font-extrabold text-slate-900 shrink-0">$<%= (item.price * item.quantity).toLocaleString('es-CL') %></span>
         </div>
       <% }) %>
     </div>
+
+    <!-- Indicador de Despacho -->
+    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 mb-5 text-xs">
+      <% if (total >= shipping.freeShippingThreshold) { %>
+        <p class="text-emerald-700 font-bold flex items-center"><i class="fa-solid fa-circle-check mr-1.5"></i>Despacho Gratis Calificado</p>
+      <% } else { %>
+        <p class="text-slate-600">Despacho en Santiago: <strong>A coordinar con operador</strong></p>
+        <p class="text-[11px] text-slate-400 mt-0.5">Envío gratis disponible desde $<%= shipping.freeShippingThreshold.toLocaleString('es-CL') %></p>
+      <% } %>
+    </div>
+
     <div class="pt-4 border-t border-slate-200 flex justify-between items-baseline">
-      <span class="font-bold text-slate-800">Total Pedido</span>
-      <span class="text-2xl font-black text-emerald-900">$<%= total.toLocaleString('es-CL') %></span>
+      <span class="font-bold text-slate-800">Total Estimado</span>
+      <span class="text-3xl font-black text-emerald-900">$<%= total.toLocaleString('es-CL') %></span>
     </div>
   </div>
 </div>
