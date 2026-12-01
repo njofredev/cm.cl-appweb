@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { MercadoPagoConfig, Preference } = require('mercadopago');
 const products = require('../data/products');
 
 function getCartSummary(cart = []) {
@@ -18,6 +19,42 @@ function getCartSummary(cart = []) {
     freeShippingProgress,
     meetsMinOrder
   };
+}
+
+function getBankDetails() {
+  return {
+    bankName: process.env.BANK_NAME || 'Banco por confirmar (configurar en .env)',
+    accountType: process.env.BANK_ACCOUNT_TYPE || 'Cuenta Corriente / Vista',
+    accountNumber: process.env.BANK_ACCOUNT_NUMBER || '0000000000',
+    rut: process.env.BANK_RUT || '76.000.000-0',
+    holder: process.env.BANK_HOLDER || 'Comercializadora Melgarejo',
+    email: process.env.BANK_EMAIL || 'pagos@comercialmelgarejo.cl'
+  };
+}
+
+function buildWhatsAppUrl(order) {
+  let waText = `*🛒 NUEVO PEDIDO COMERCIAL MELGAREJO*\n`;
+  waText += `*Orden:* #${order.code}\n`;
+  waText += `*Pago:* ${order.paymentLabel}\n`;
+  waText += `*Cliente / Negocio:* ${order.customerName} ${order.businessName ? '(' + order.businessName + ')' : ''}\n`;
+  waText += `*RUT:* ${order.customerRut || 'No informado'}\n`;
+  waText += `*Documento:* ${order.docType || 'Boleta'}\n`;
+  waText += `*Teléfono:* ${order.customerPhone}\n`;
+  waText += `*Modalidad:* ${order.deliveryMethod}\n`;
+  if (order.deliveryMethod !== 'Retiro en bodega') {
+    waText += `*Comuna:* ${order.comuna || 'Santiago'}\n`;
+    waText += `*Dirección:* ${order.customerAddress}\n`;
+  }
+  if (order.notes) waText += `*Nota:* ${order.notes}\n`;
+  waText += `---------------------------------\n*DETALLE DE PRODUCTOS:*\n`;
+  order.items.forEach((item) => {
+    waText += `• ${item.quantity}x ${item.name} [${item.formatLabel}]: $${(item.price * item.quantity).toLocaleString('es-CL')}\n`;
+  });
+  waText += `---------------------------------\n`;
+  waText += `*TOTAL: $${order.total.toLocaleString('es-CL')} CLP*\n\n`;
+  waText += `_Favor confirmar recepción para coordinar despacho._`;
+
+  return `https://wa.me/569XXXXXXXX?text=${encodeURIComponent(waText)}`;
 }
 
 function wantsJson(req) {
@@ -127,12 +164,13 @@ router.get('/checkout', (req, res) => {
   res.render('checkout', {
     title: 'Finalizar Pedido | Comercial Melgarejo',
     ...summary,
-    comunas
+    comunas,
+    mpError: req.query.mp_error === '1'
   });
 });
 
-// Procesar pedido
-router.post('/checkout', (req, res) => {
+// Procesar pedido (Transferencia o Mercado Pago Checkout Pro)
+router.post('/checkout', async (req, res) => {
   const {
     customerName,
     businessName,
@@ -143,58 +181,131 @@ router.post('/checkout', (req, res) => {
     customerPhone,
     customerEmail,
     customerAddress,
-    notes
+    notes,
+    paymentMethod
   } = req.body;
 
   const { cart, total } = getCartSummary(req.session.cart || []);
-  const orderCode = `CM-${Date.now().toString().slice(-6)}`;
-
-  // Crear texto estructurado para WhatsApp
-  let waText = `*🛒 NUEVO PEDIDO COMERCIAL MELGAREJO*\n`;
-  waText += `*Orden:* #${orderCode}\n`;
-  waText += `*Cliente / Negocio:* ${customerName} ${businessName ? '(' + businessName + ')' : ''}\n`;
-  waText += `*RUT:* ${customerRut || 'No informado'}\n`;
-  waText += `*Documento:* ${docType || 'Boleta'}\n`;
-  waText += `*Teléfono:* ${customerPhone}\n`;
-  waText += `*Modalidad:* ${deliveryMethod}\n`;
-  if (deliveryMethod !== 'Retiro en bodega') {
-    waText += `*Comuna:* ${comuna || 'Santiago'}\n`;
-    waText += `*Dirección:* ${customerAddress}\n`;
+  if (cart.length === 0) {
+    return res.redirect('/');
   }
-  if (notes) waText += `*Nota:* ${notes}\n`;
-  waText += `---------------------------------\n*DETALLE DE PRODUCTOS:*\n`;
-  cart.forEach((item) => {
-    waText += `• ${item.quantity}x ${item.name} [${item.formatLabel}]: $${(item.price * item.quantity).toLocaleString('es-CL')}\n`;
-  });
-  waText += `---------------------------------\n`;
-  waText += `*TOTAL ESTIMADO: $${total.toLocaleString('es-CL')} CLP*\n\n`;
-  waText += `_Favor confirmar recepción y datos para coordinar despacho._`;
 
-  const waUrl = `https://wa.me/569XXXXXXXX?text=${encodeURIComponent(waText)}`;
+  const orderCode = `CM-${Date.now().toString().slice(-6)}`;
+  const isMercadoPago = paymentMethod === 'mercadopago';
 
-  // Vaciar carrito
+  const order = {
+    code: orderCode,
+    customerName,
+    businessName: businessName || '',
+    customerRut: customerRut || 'No informado',
+    docType: docType || 'Boleta',
+    deliveryMethod: deliveryMethod || 'Despacho a domicilio',
+    comuna: comuna || 'Santiago',
+    customerPhone,
+    customerEmail,
+    customerAddress: customerAddress || 'Retiro en local',
+    notes: notes || '',
+    paymentMethod: isMercadoPago ? 'mercadopago' : 'transferencia',
+    paymentLabel: isMercadoPago ? 'Mercado Pago (Tarjetas)' : 'Transferencia Bancaria',
+    paymentStatus: isMercadoPago ? 'Pendiente de pago online' : 'Por transferir',
+    items: cart,
+    total,
+    date: new Date().toLocaleString('es-CL')
+  };
+
+  if (isMercadoPago) {
+    const accessToken = process.env.MP_ACCESS_TOKEN;
+    if (!accessToken) {
+      return res.redirect('/cart/checkout?mp_error=1');
+    }
+
+    try {
+      const client = new MercadoPagoConfig({ accessToken });
+      const preference = new Preference(client);
+      const baseUrl = process.env.SITE_URL || `${req.protocol}://${req.get('host')}`;
+
+      const result = await preference.create({
+        body: {
+          items: cart.map((item) => ({
+            id: String(item.sku || item.id),
+            title: `${item.name} (${item.formatLabel})`,
+            quantity: Number(item.quantity),
+            unit_price: Number(item.price),
+            currency_id: 'CLP'
+          })),
+          payer: {
+            name: customerName,
+            email: customerEmail
+          },
+          external_reference: orderCode,
+          back_urls: {
+            success: `${baseUrl}/cart/mp/success`,
+            pending: `${baseUrl}/cart/mp/pending`,
+            failure: `${baseUrl}/cart/mp/failure`
+          },
+          auto_return: 'approved'
+        }
+      });
+
+      req.session.pendingOrder = order;
+      return res.redirect(result.init_point);
+    } catch (err) {
+      console.error('Error creando preferencia Mercado Pago:', err);
+      return res.redirect('/cart/checkout?mp_error=1');
+    }
+  }
+
+  // Flujo Transferencia Bancaria Directa
+  order.waUrl = buildWhatsAppUrl(order);
   req.session.cart = [];
 
   res.render('success', {
     title: '¡Pedido Recibido con Éxito!',
-    order: {
-      code: orderCode,
-      customerName,
-      businessName: businessName || '',
-      customerRut: customerRut || 'No informado',
-      docType: docType || 'Boleta',
-      deliveryMethod: deliveryMethod || 'Despacho a domicilio',
-      comuna: comuna || 'Santiago',
-      customerPhone,
-      customerEmail,
-      customerAddress: customerAddress || 'Retiro en local',
-      notes: notes || '',
-      items: cart,
-      total,
-      waUrl,
-      date: new Date().toLocaleString('es-CL')
-    }
+    order,
+    bank: getBankDetails()
   });
+});
+
+// Retorno exitoso de Mercado Pago
+router.get('/mp/success', (req, res) => {
+  const order = req.session.pendingOrder;
+  if (!order) return res.redirect('/');
+
+  order.paymentStatus = `Pagado vía Mercado Pago (ID: ${req.query.payment_id || 'Aprobado'})`;
+  order.paymentLabel = `Mercado Pago Aprobado (#${req.query.payment_id || ''})`;
+  order.waUrl = buildWhatsAppUrl(order);
+
+  req.session.cart = [];
+  req.session.pendingOrder = null;
+
+  res.render('success', {
+    title: '¡Pago Aprobado y Pedido Confirmado!',
+    order,
+    bank: null
+  });
+});
+
+// Retorno pendiente de Mercado Pago
+router.get('/mp/pending', (req, res) => {
+  const order = req.session.pendingOrder;
+  if (!order) return res.redirect('/');
+
+  order.paymentStatus = 'Pago pendiente de acreditación en Mercado Pago';
+  order.waUrl = buildWhatsAppUrl(order);
+
+  req.session.cart = [];
+  req.session.pendingOrder = null;
+
+  res.render('success', {
+    title: 'Pedido Registrado (Pago Pendiente)',
+    order,
+    bank: null
+  });
+});
+
+// Retorno fallido/cancelado de Mercado Pago
+router.get('/mp/failure', (req, res) => {
+  res.redirect('/cart/checkout?mp_error=1');
 });
 
 module.exports = router;

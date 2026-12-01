@@ -11,8 +11,29 @@
 
   <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">¡Pedido Mayorista Recibido!</h1>
   <p class="text-slate-600 text-sm sm:text-base mb-6">
-    Gracias, <strong class="text-slate-900"><%= order.customerName %></strong> <%= order.businessName ? '(' + order.businessName + ')' : '' %>. Tu solicitud ha sido registrada en el sistema de Comercial Melgarejo.
+    Gracias, <strong class="text-slate-900"><%= order.customerName %></strong> <%= order.businessName ? '(' + order.businessName + ')' : '' %>. Tu solicitud ha sido registrada en Comercial Melgarejo.
   </p>
+
+  <% if (order.paymentMethod === 'transferencia' && bank) { %>
+    <!-- Datos Bancarios para Transferencia -->
+    <div class="mb-6 p-5 rounded-2xl bg-amber-50 border border-amber-200 text-left">
+      <h2 class="text-sm font-extrabold text-amber-950 uppercase tracking-wide mb-3 flex items-center gap-2">
+        <i class="fa-solid fa-building-columns text-amber-700"></i>
+        <span>Datos para Transferencia Bancaria</span>
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-800">
+        <div><span class="text-slate-500">Banco:</span> <strong><%= bank.bankName %></strong></div>
+        <div><span class="text-slate-500">Tipo:</span> <strong><%= bank.accountType %></strong></div>
+        <div><span class="text-slate-500">N° Cuenta:</span> <strong><%= bank.accountNumber %></strong></div>
+        <div><span class="text-slate-500">RUT:</span> <strong><%= bank.rut %></strong></div>
+        <div><span class="text-slate-500">Titular:</span> <strong><%= bank.holder %></strong></div>
+        <div><span class="text-slate-500">Correo:</span> <strong><%= bank.email %></strong></div>
+      </div>
+      <p class="text-[11px] text-amber-900 mt-3 font-medium">
+        Indica el número de orden <strong>#<%= order.code %></strong> en el asunto y envía el comprobante por WhatsApp para agilizar el despacho.
+      </p>
+    </div>
+  <% } %>
 
   <!-- Botón WhatsApp Destacado -->
   <div class="mb-8 p-5 rounded-2xl bg-emerald-950 text-white shadow-lg text-left">
@@ -22,7 +43,7 @@
       </div>
       <div class="flex-1">
         <h3 class="font-extrabold text-base text-white">Confirma y despacha más rápido vía WhatsApp</h3>
-        <p class="text-xs text-emerald-100/80 mt-1">Envía el detalle pre-cargado a nuestro equipo comercial para coordinar inmediatamente la factura, pago y horario de reparto en tu comuna.</p>
+        <p class="text-xs text-emerald-100/80 mt-1">Envía el detalle pre-cargado a nuestro equipo comercial para coordinar la factura y horario de reparto en tu comuna.</p>
         <div class="mt-4">
           <a href="<%= order.waUrl %>" target="_blank" class="inline-flex items-center space-x-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black px-6 py-3 rounded-xl shadow-md transition text-sm">
             <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -35,6 +56,10 @@
 
   <!-- Resumen de Orden -->
   <div class="bg-slate-50 p-6 rounded-2xl text-left border border-slate-200/80 mb-8 space-y-3 text-sm">
+    <div class="flex justify-between border-b border-slate-200/70 pb-2.5">
+      <span class="text-slate-500">Método / Estado de Pago:</span>
+      <span class="font-semibold text-emerald-800"><%= order.paymentStatus %></span>
+    </div>
     <div class="flex justify-between border-b border-slate-200/70 pb-2.5">
       <span class="text-slate-500">Documento:</span>
       <span class="font-semibold text-slate-800"><%= order.docType %> (<%= order.customerRut %>)</span>
@@ -52,7 +77,7 @@
       <span class="font-semibold text-slate-800 text-right"><%= order.customerAddress %></span>
     </div>
     <div class="flex justify-between items-baseline pt-2">
-      <span class="font-extrabold text-slate-900 text-base">Total a Facturar / Pagar:</span>
+      <span class="font-extrabold text-slate-900 text-base">Total:</span>
       <span class="text-2xl font-black text-emerald-900">$<%= order.total.toLocaleString('es-CL') %> CLP</span>
     </div>
   </div>

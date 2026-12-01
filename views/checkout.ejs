@@ -121,6 +121,37 @@
         <input id="notes" type="text" name="notes" placeholder="Ej: Recibir en horario de mañana antes de las 13:00 hrs..." class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
       </div>
 
+      <!-- Selector de Método de Pago -->
+      <div class="pt-2">
+        <span class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-2.5">Método de Pago *</span>
+        <% if (typeof mpError !== 'undefined' && mpError) { %>
+          <div class="mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+            <i class="fa-solid fa-circle-exclamation mr-1.5"></i>El pago con Mercado Pago no se completó o fue cancelado. Puedes reintentar o elegir Transferencia Bancaria.
+          </div>
+        <% } %>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="relative flex items-start gap-3 p-4 rounded-xl border-2 border-slate-200 has-[:checked]:border-emerald-700 has-[:checked]:bg-emerald-50/40 cursor-pointer transition">
+            <input type="radio" name="paymentMethod" value="transferencia" checked class="mt-1 accent-emerald-800">
+            <div>
+              <span class="block text-sm font-extrabold text-slate-900">Transferencia Bancaria</span>
+              <span class="block text-xs text-slate-500 mt-0.5">0% comisión. Verás los datos de la cuenta al confirmar.</span>
+            </div>
+          </label>
+
+          <label class="relative flex items-start gap-3 p-4 rounded-xl border-2 border-slate-200 has-[:checked]:border-sky-600 has-[:checked]:bg-sky-50/40 cursor-pointer transition">
+            <input type="radio" name="paymentMethod" value="mercadopago" class="mt-1 accent-sky-600">
+            <div>
+              <span class="block text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                <span>Mercado Pago</span>
+                <span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded">Tarjetas</span>
+              </span>
+              <span class="block text-xs text-slate-500 mt-0.5">Débito, crédito, cuotas y saldo Mercado Pago.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
       <div class="pt-3">
         <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 rounded-xl shadow-lg transition text-base flex items-center justify-center space-x-2 cursor-pointer">
           <i class="fa-solid fa-paper-plane"></i>
