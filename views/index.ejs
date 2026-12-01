@@ -29,10 +29,6 @@
           <a href="#catalogo" class="bg-amber-400 hover:bg-amber-300 text-ink text-sm font-semibold px-5 py-2.5 rounded-md transition">
             Ver productos
           </a>
-          <a href="/descargar-lista-precios" download class="border border-white/35 hover:border-white/70 bg-white/10 text-white text-sm font-medium px-4 py-2.5 rounded-md transition inline-flex items-center gap-2">
-            <i class="fa-solid fa-file-arrow-down text-amber-300 text-xs" aria-hidden="true"></i>
-            <span>Lista de precios (CSV)</span>
-          </a>
         </div>
       </div>
     </div>
@@ -278,15 +274,21 @@
           <button
             type="button"
             data-view-mode="grid"
+            aria-label="Vista cuadrícula"
             aria-pressed="true"
-            class="px-2.5 py-1.5 text-xs font-medium bg-ink text-white transition cursor-pointer"
-          >Cuadrícula</button>
+            class="px-2.5 py-1.5 text-xs font-medium bg-ink text-white transition cursor-pointer flex items-center justify-center"
+          >
+            <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+          </button>
           <button
             type="button"
             data-view-mode="list"
+            aria-label="Vista lista"
             aria-pressed="false"
-            class="px-2.5 py-1.5 text-xs font-medium bg-white text-neutral-600 hover:text-ink transition cursor-pointer border-l border-neutral-300"
-          >Lista</button>
+            class="px-2.5 py-1.5 text-xs font-medium bg-white text-neutral-600 hover:text-ink transition cursor-pointer border-l border-neutral-300 flex items-center justify-center"
+          >
+            <i class="fa-solid fa-list" aria-hidden="true"></i>
+          </button>
         </div>
       </div>
     </div>

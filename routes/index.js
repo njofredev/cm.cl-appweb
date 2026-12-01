@@ -54,6 +54,19 @@ router.get('/despacho-y-retiro', (req, res) => {
   });
 });
 
+// Páginas de Políticas (requisito Mercado Pago)
+router.get('/politica-de-devoluciones', (req, res) => {
+  res.render('politica-devoluciones', {
+    title: 'Política de Devoluciones | Comercial Melgarejo'
+  });
+});
+
+router.get('/politica-de-privacidad', (req, res) => {
+  res.render('politica-privacidad', {
+    title: 'Política de Privacidad | Comercial Melgarejo'
+  });
+});
+
 // Descargar lista de precios en formato CSV compatible con Excel
 router.get('/descargar-lista-precios', (req, res) => {
   const allProducts = products.getAll();
