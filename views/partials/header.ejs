@@ -4,84 +4,94 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['"IBM Plex Sans"','system-ui','sans-serif'],mono:['"IBM Plex Mono"','ui-monospace','monospace']},colors:{ink:'#141414',brand:{DEFAULT:'#1d5c3a',dark:'#154a2e',light:'#eef5f0'}}}}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/css/custom.css">
 </head>
-<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<body class="bg-white text-ink font-sans text-[15px] flex flex-col min-h-screen">
 
-  <!-- Barra superior informativa -->
-  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-900">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center">
-      <div class="flex items-center space-x-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span><strong>Despacho mayorista y detalle</strong> • Boleta y Factura disponible</span>
-      </div>
-      <div class="hidden md:flex items-center space-x-4 text-emerald-200/80">
-        <span><i class="fa-solid fa-truck-fast mr-1.5 text-amber-400"></i>Entregas coordinadas</span>
-        <span><i class="fa-solid fa-shield-halved mr-1.5 text-amber-400"></i>Compra directa sin intermediarios</span>
-      </div>
+  <!-- Barra superior informativa con énfasis verde -->
+  <div class="bg-brand text-white text-xs py-2 border-b border-brand-dark">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 truncate">
+      <p class="truncate flex items-center gap-2">
+        <i class="fa-solid fa-truck-fast text-amber-300 shrink-0" aria-hidden="true"></i>
+        <span class="truncate">Despacho en la Región Metropolitana · Pedido mínimo <span class="font-semibold text-amber-300 num">$<%= shipping.minOrder.toLocaleString('es-CL') %></span><span class="hidden sm:inline"> · Despacho gratis sobre <span class="font-semibold text-amber-300 num">$<%= shipping.freeShippingThreshold.toLocaleString('es-CL') %></span> · Factura o boleta</span></span>
+      </p>
     </div>
   </div>
 
-  <!-- Header / Navbar principal -->
-  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      
-      <!-- Logo -->
-      <a href="/" class="flex items-center space-x-3 shrink-0 group">
+  <!-- Header -->
+  <header class="bg-white border-b border-neutral-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-4">
+      <!-- Marca (solo imagen) -->
+      <a href="/" class="flex items-center shrink-0">
         <img
           src="/images/logo.png"
-          alt="Logo Comercializadora Melgarejo Tienda"
-          width="44"
-          height="44"
-          class="w-11 h-11 rounded-xl object-cover shadow-xs border border-slate-200 group-hover:scale-105 transition"
+          alt="Comercial Melgarejo"
+          class="h-16 sm:h-[76px] w-auto object-contain"
         >
-        <div class="leading-tight">
-          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900">COMERCIAL MELGAREJO</span>
-          <span class="block text-[11px] font-semibold uppercase tracking-widest text-emerald-700">Tienda Mayorista</span>
-        </div>
       </a>
 
-      <!-- Buscador (visible en pantallas medianas y grandes) -->
-      <div class="hidden md:flex flex-1 max-w-md mx-4">
+      <!-- Buscador -->
+      <form action="/" method="get" role="search" data-search-form class="hidden md:flex flex-1 max-w-md mx-4">
         <div class="relative w-full">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 text-xs" aria-hidden="true"></i>
           <input
             type="search"
+            name="q"
             data-catalog-search
-            placeholder="Buscar productos, marcas o SKU..."
-            class="w-full bg-slate-100/90 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-emerald-700 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none transition"
+            autocomplete="off"
+            aria-label="Buscar productos"
+            placeholder="Buscar producto o SKU..."
+            class="w-full bg-white border border-neutral-300 focus:border-brand rounded-md pl-9 pr-3 py-1.5 text-sm text-ink placeholder-neutral-400 focus:outline-none"
           >
+          <div data-search-results class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-neutral-200 rounded-md shadow-lg z-50 divide-y divide-neutral-100 max-h-72 overflow-y-auto"></div>
         </div>
-      </div>
+      </form>
+      <script>window.__CM_PRODUCTS__ = <%- JSON.stringify(allProducts || []) %>;</script>
 
       <!-- Acciones -->
-      <div class="flex items-center space-x-3 sm:space-x-4 shrink-0">
-        <a href="/#catalogo" class="hidden sm:inline-flex items-center text-sm font-semibold text-slate-600 hover:text-emerald-800 transition px-2 py-1">
-          Catálogo
+      <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+        <a
+          href="/descargar-lista-precios"
+          download
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700 hover:text-brand transition"
+        >
+          <i class="fa-solid fa-file-arrow-down text-neutral-500" aria-hidden="true"></i>
+          <span>Lista de precios</span>
         </a>
 
         <button
           type="button"
           data-open-cart
-          class="relative bg-emerald-900 hover:bg-emerald-800 text-white px-3.5 sm:px-4 py-2 rounded-xl transition flex items-center space-x-2.5 shadow-sm cursor-pointer"
+          aria-label="Abrir pedido"
+          class="inline-flex items-center gap-2.5 border border-neutral-300 hover:border-neutral-400 bg-white rounded-md px-3 py-1.5 text-sm transition cursor-pointer"
         >
-          <i class="fa-solid fa-cart-shopping text-amber-300 text-sm"></i>
-          <div class="text-left leading-none">
-            <span class="hidden sm:block text-[10px] text-emerald-200 font-medium">Mi Pedido</span>
-            <span data-cart-total class="text-xs sm:text-sm font-bold">$<%= (cartTotal || 0).toLocaleString('es-CL') %></span>
-          </div>
+          <i class="fa-solid fa-cart-shopping text-neutral-700 text-xs" aria-hidden="true"></i>
           <span
             data-cart-count
-            class="<%= cartCount > 0 ? '' : 'hidden' %> bg-amber-400 text-emerald-950 text-[11px] font-black rounded-full h-5 min-w-[20px] px-1 flex items-center justify-center"
-          >
-            <%= cartCount %>
-          </span>
+            class="<%= cartCount > 0 ? '' : 'hidden' %> bg-ink text-white text-[11px] font-medium rounded px-1.5 py-0.5 leading-none num"
+          ><%= cartCount %></span>
+          <span data-cart-total class="font-semibold text-ink text-sm num">$<%= (cartTotal || 0).toLocaleString('es-CL') %></span>
         </button>
       </div>
     </div>
+
+    <!-- Sub-barra de navegación -->
+    <nav aria-label="Navegación principal" class="bg-brand-dark text-white text-xs">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-11 flex items-center justify-start sm:justify-center gap-2 sm:gap-6 overflow-x-auto whitespace-nowrap no-scrollbar">
+        <a href="/" class="nav-link px-2.5 py-1.5 rounded font-medium text-amber-300 hover:bg-white/10 transition">Inicio</a>
+        <a href="/#catalogo" class="nav-link px-2.5 py-1.5 rounded text-white/90 hover:text-amber-300 hover:bg-white/10 transition">Catálogo</a>
+        <a href="/precios-por-volumen" class="nav-link px-2.5 py-1.5 rounded text-white/90 hover:text-amber-300 hover:bg-white/10 transition">Precios por volumen</a>
+        <a href="/despacho-y-retiro" class="nav-link px-2.5 py-1.5 rounded text-white/90 hover:text-amber-300 hover:bg-white/10 transition">Despacho y retiro</a>
+        <a href="/cart" class="nav-link px-2.5 py-1.5 rounded text-white/90 hover:text-amber-300 hover:bg-white/10 transition">Mi pedido</a>
+      </div>
+    </nav>
   </header>
 
   <!-- Contenido principal -->
-  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full">
+  <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full">

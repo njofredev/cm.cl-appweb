@@ -1,22 +1,28 @@
-/* Sistema de diseño Comercial Melgarejo - Modern Web Guidance */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --brand-primary: #064e3b;
-  --brand-dark: #022c22;
-  --brand-accent: #f59e0b;
-}
+/* Comercial Melgarejo - Hoja de estilos utilitaria */
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #ffffff;
+  color: #141414;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Cross-document View Transitions entre catálogo y detalle de producto */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cross-document View Transitions */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -46,14 +52,69 @@ input[type="number"] {
   white-space: nowrap !important;
 }
 
-/* Tarjetas de producto */
-.product-card {
-  view-transition-name: match-element;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+/* Estado seleccionado en selector de formato (respaldo seguro además de Tailwind) */
+.format-row:has(input:checked) {
+  background-color: #eef5f0;
+  border-color: #1d5c3a;
 }
 
-.product-card:hover {
-  transform: translateY(-4px);
+/* Animaciones sutiles de entrada y hover en tarjetas */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card-hover {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #a3a3a3;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.05);
+}
+
+/* Subrayado animado minimalista en la barra de navegación */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.625rem;
+  right: 0.625rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background-color: #fcd34d;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Animación sutil en botones de filtro del sidebar */
+.filter-btn {
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.filter-btn:hover {
+  transform: translateX(3px);
+  background-color: #eef5f0;
+  color: #1d5c3a;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -62,7 +123,10 @@ input[type="number"] {
   ::view-transition-new(*) {
     animation: none;
   }
-  .product-card:hover {
+  .animate-enter {
+    animation: none;
+  }
+  .card-hover:hover {
     transform: none;
   }
 }
@@ -74,15 +138,17 @@ dialog#cart-drawer {
   margin: 0 0 0 auto;
   padding: 0;
   border: 0;
-  width: min(100vw, 28rem);
+  border-left: 1px solid #e5e5e5;
+  width: min(100vw, 26rem);
   height: 100dvh;
   max-height: 100dvh;
-  max-width: 28rem;
+  max-width: 26rem;
   background: #ffffff;
-  box-shadow: -12px 0 32px rgb(15 23 42 / 0.18);
+  color: #141414;
+  box-shadow: -8px 0 24px rgb(0 0 0 / 0.08);
   opacity: 0;
   transition-property: opacity, transform, display, overlay;
-  transition-duration: 0.28s;
+  transition-duration: 0.24s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   transition-behavior: allow-discrete;
 }
@@ -121,21 +187,18 @@ dialog#cart-drawer[open]:where(:not([data-closing])) {
 dialog#cart-drawer::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgb(15 23 42 / 0);
-  backdrop-filter: blur(0px);
-  transition-property: background-color, backdrop-filter, display, overlay;
-  transition-duration: 0.28s;
+  background-color: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.24s;
   transition-timing-function: ease-out;
   transition-behavior: allow-discrete;
 }
 
 dialog#cart-drawer[open]:where(:not([data-closing]))::backdrop {
-  background-color: rgb(15 23 42 / 0.55);
-  backdrop-filter: blur(2px);
+  background-color: rgb(0 0 0 / 0.35);
 
   @starting-style {
-    background-color: rgb(15 23 42 / 0);
-    backdrop-filter: blur(0px);
+    background-color: rgb(0 0 0 / 0);
   }
 }
 
@@ -151,30 +214,23 @@ dialog#cart-drawer[open]:where(:not([data-closing]))::backdrop {
    ========================================================================== */
 .field-hint {
   display: block;
-  color: #64748b;
+  color: #737373;
   font-size: 0.75rem;
-  margin-bottom: 0.375rem;
+  margin-bottom: 0.25rem;
 }
 
 .field-error {
   display: none;
-  color: #b91c1c;
+  color: #dc2626;
   font-size: 0.75rem;
-  font-weight: 600;
-  margin-top: 0.375rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
 }
 
 .store-input:is(:user-invalid, .user-invalid-fallback) {
   border-color: #dc2626;
-  background-color: #fef2f2;
 }
 
 .store-input:is(:user-invalid, .user-invalid-fallback) + .field-error {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-}
-
-.store-input:is(:user-valid, .user-valid-fallback) {
-  border-color: #059669;
+  display: block;
 }

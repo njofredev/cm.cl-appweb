@@ -1,0 +1,96 @@
+<%- include('partials/header') %>
+
+<div class="max-w-5xl mx-auto space-y-8">
+  <!-- Cabecera con énfasis verde -->
+  <section class="rounded-md bg-brand text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="space-y-2 max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-wide text-amber-300">Logística y entregas</p>
+      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Despacho y retiro en bodega</h1>
+      <p class="text-sm text-white/85 leading-relaxed">
+        Condiciones claras para pedidos mayoristas y detalle en toda la Región Metropolitana.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <a href="/#catalogo" class="bg-amber-400 hover:bg-amber-300 text-ink text-sm font-semibold px-5 py-2.5 rounded-md transition">
+        Ir al catálogo
+      </a>
+      <a href="/cart" class="border border-white/35 hover:border-white/70 bg-white/10 text-white text-sm font-medium px-4 py-2.5 rounded-md transition">
+        Ver mi pedido
+      </a>
+    </div>
+  </section>
+
+  <!-- Condiciones principales -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section class="border border-neutral-200 border-t-2 border-t-brand rounded-md bg-white p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-truck-fast text-brand" aria-hidden="true"></i>
+          <h2 class="text-base font-semibold text-ink">Despacho en la Región Metropolitana</h2>
+        </div>
+        <span class="text-xs font-medium bg-brand-light text-brand px-2.5 py-0.5 rounded">A domicilio o local</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 py-3 border-y border-neutral-200 text-xs">
+        <div>
+          <span class="text-neutral-500 block">Pedido mínimo</span>
+          <span class="text-lg font-semibold text-ink num">$<%= shipping.minOrder.toLocaleString('es-CL') %></span>
+        </div>
+        <div>
+          <span class="text-neutral-500 block">Despacho gratis</span>
+          <span class="text-lg font-semibold text-brand num">Desde $<%= shipping.freeShippingThreshold.toLocaleString('es-CL') %></span>
+        </div>
+      </div>
+
+      <ul class="text-sm text-neutral-600 space-y-2 list-disc list-inside">
+        <li>Entregas coordinadas directamente tras confirmar tu orden.</li>
+        <li>Emitimos boleta o factura electrónica según lo que necesites.</li>
+      </ul>
+    </section>
+
+    <section class="border border-neutral-200 border-t-2 border-t-brand rounded-md bg-white p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-warehouse text-brand" aria-hidden="true"></i>
+          <h2 class="text-base font-semibold text-ink">Retiro en bodega</h2>
+        </div>
+        <span class="text-xs font-medium bg-brand-light text-brand px-2.5 py-0.5 rounded">Sin costo</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 py-3 border-y border-neutral-200 text-xs">
+        <div>
+          <span class="text-neutral-500 block">Costo de retiro</span>
+          <span class="text-lg font-semibold text-brand num">$0</span>
+        </div>
+        <div>
+          <span class="text-neutral-500 block">Mínimo de compra</span>
+          <span class="text-lg font-semibold text-ink">Sin mínimo</span>
+        </div>
+      </div>
+
+      <ul class="text-sm text-neutral-600 space-y-2 list-disc list-inside">
+        <li>Retira en <strong class="text-ink">Avenida Pedro Fontova 3921</strong>, Santiago.</li>
+        <li>Coordinamos el horario de entrega por WhatsApp o correo.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Comunas de cobertura -->
+  <section id="comunas" class="border border-neutral-200 rounded-md bg-neutral-50 p-6">
+    <div class="flex items-center justify-between gap-4 mb-4 pb-3 border-b border-neutral-200">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-neutral-600">Comunas con cobertura en Santiago RM</h2>
+      <span class="text-xs font-medium text-brand bg-brand-light px-2.5 py-0.5 rounded num"><%= comunas.length %> comunas</span>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-xs text-ink">
+      <% comunas.forEach(c => { %>
+        <div class="bg-white border border-neutral-200 rounded px-3 py-2 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+          <span class="truncate"><%= c %></span>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+</div>
+
+<%- include('partials/footer') %>

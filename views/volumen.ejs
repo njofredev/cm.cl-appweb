@@ -1,0 +1,107 @@
+<%- include('partials/header') %>
+
+<div class="max-w-5xl mx-auto space-y-8">
+  <!-- Cabecera -->
+  <section class="rounded-md bg-brand text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="space-y-2 max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-wide text-amber-300">Ahorro mayorista</p>
+      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Precios por volumen</h1>
+      <p class="text-sm text-white/85 leading-relaxed">
+        Compara el valor por unidad frente a llevar por Pack o Display cerrado y calcula tu ahorro real en cada compra.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <a href="/#catalogo" class="bg-amber-400 hover:bg-amber-300 text-ink text-sm font-semibold px-5 py-2.5 rounded-md transition">
+        Ir al catálogo
+      </a>
+      <a href="/descargar-lista-precios" download class="border border-white/35 hover:border-white/70 bg-white/10 text-white text-sm font-medium px-4 py-2.5 rounded-md transition inline-flex items-center gap-2">
+        <i class="fa-solid fa-file-arrow-down text-amber-300 text-xs" aria-hidden="true"></i>
+        <span>Lista CSV</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Tabla comparativa de ahorro -->
+  <section class="border border-neutral-200 rounded-md bg-white overflow-x-auto">
+    <table class="w-full text-left text-xs sm:text-sm">
+      <thead class="bg-neutral-50 border-b border-neutral-200 text-xs uppercase tracking-wide text-neutral-500">
+        <tr>
+          <th class="py-3 px-4 font-medium">Producto</th>
+          <th class="py-3 px-4 font-medium">Unidad</th>
+          <th class="py-3 px-4 font-medium">Pack (c/u)</th>
+          <th class="py-3 px-4 font-medium">Display (c/u)</th>
+          <th class="py-3 px-4 font-medium">Ahorro en Display</th>
+          <th class="py-3 px-4 font-medium text-right">Agregar Display</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-neutral-200">
+        <% products.forEach(p => {
+          const fUnit = p.formats.find(f => f.key === 'unit') || p.formats[0];
+          const fPack = p.formats.find(f => f.key === 'pack');
+          const fDisplay = p.formats.find(f => f.key === 'display');
+          const displayUnitPrice = fDisplay ? Math.round(fDisplay.price / fDisplay.units) : null;
+          const displaySavingsPct = fDisplay ? Math.round(((fUnit.price - displayUnitPrice) / fUnit.price) * 100) : 0;
+          const displayTotalSavings = fDisplay ? (fUnit.price * fDisplay.units) - fDisplay.price : 0;
+        %>
+          <tr class="hover:bg-neutral-50">
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-3">
+                <img src="<%= p.image %>" alt="<%= p.name %>" width="40" height="40" loading="lazy" class="w-10 h-10 object-contain bg-white border border-neutral-200 rounded p-0.5 shrink-0">
+                <div class="min-w-0">
+                  <a href="/producto/<%= p.id %>" class="font-medium text-ink hover:text-brand block truncate"><%= p.name %></a>
+                  <span class="font-mono text-xs text-neutral-500"><%= p.sku %></span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap num font-medium text-ink">
+              $<%= fUnit.price.toLocaleString('es-CL') %>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap num">
+              <% if (fPack) { 
+                const packUnit = Math.round(fPack.price / fPack.units);
+              %>
+                <span class="font-medium text-ink block">$<%= packUnit.toLocaleString('es-CL') %> c/u</span>
+                <span class="text-[11px] text-neutral-500"><%= fPack.label %> ($<%= fPack.price.toLocaleString('es-CL') %>)</span>
+              <% } else { %>
+                <span class="text-neutral-400">—</span>
+              <% } %>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap num">
+              <% if (fDisplay) { %>
+                <span class="font-semibold text-brand block">$<%= displayUnitPrice.toLocaleString('es-CL') %> c/u</span>
+                <span class="text-[11px] text-neutral-500"><%= fDisplay.label %> ($<%= fDisplay.price.toLocaleString('es-CL') %>)</span>
+              <% } else { %>
+                <span class="text-neutral-400">—</span>
+              <% } %>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap num">
+              <% if (fDisplay) { %>
+                <span class="inline-block bg-brand-light text-brand font-semibold text-xs px-2 py-0.5 rounded">
+                  -<%= displaySavingsPct %>%
+                </span>
+                <span class="block text-[11px] text-neutral-500 mt-0.5">Ahorras $<%= displayTotalSavings.toLocaleString('es-CL') %></span>
+              <% } else { %>
+                <span class="text-neutral-400">—</span>
+              <% } %>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <% if (fDisplay) { %>
+                <form action="/cart/add" method="POST" class="js-add-to-cart inline">
+                  <input type="hidden" name="productId" value="<%= p.id %>">
+                  <input type="hidden" name="formatKey" value="display">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="bg-brand hover:bg-brand-dark text-white text-xs font-medium px-3 py-1.5 rounded transition cursor-pointer">
+                    + Display
+                  </button>
+                </form>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<%- include('partials/footer') %>

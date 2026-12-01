@@ -1,268 +1,565 @@
 <%- include('partials/header') %>
 
-<!-- Hero Section Mayorista Santiago -->
-<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-xl mb-8">
-  <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-  <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Hero Slider (3 slides) -->
+<section id="hero-slider" aria-roledescription="carousel" aria-label="Promociones y destacados" class="animate-enter relative overflow-hidden rounded-md bg-neutral-900 text-white">
+  <!-- Slides track -->
+  <div data-hero-track class="flex transition-transform duration-500 ease-out will-change-transform">
+    <!-- Slide 1: Mayorista y Minorista -->
+    <div data-hero-slide class="w-full shrink-0 relative p-8 sm:p-12 lg:p-14 lg:min-h-[340px] flex items-center">
+      <img
+        src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80"
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+        class="absolute inset-0 w-full h-full object-cover opacity-60"
+      >
+      <div class="absolute inset-0 bg-gradient-to-r from-neutral-950/85 via-neutral-950/55 to-brand-dark/25"></div>
 
-  <div class="relative z-10 px-6 py-10 sm:px-10 sm:py-12 lg:px-12 flex flex-col lg:flex-row items-center justify-between gap-8">
-    <div class="max-w-2xl text-center lg:text-left">
-      <div class="inline-flex items-center space-x-2 bg-emerald-800/80 border border-emerald-700/80 rounded-full px-3.5 py-1 mb-4">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span class="text-xs font-bold tracking-wide uppercase text-amber-300">Distribuidora Mayorista Santiago RM</span>
-      </div>
-      
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
-        Abastece tu negocio al <span class="text-amber-300">mejor precio</span> por mayor y detalle
-      </h1>
-      
-      <p class="text-emerald-100/90 mt-3.5 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
-        Precios especiales en Unidades, Packs y Displays cerrados. Abastecimiento directo para almacenes, botillerías y minimarkets con despacho coordinado en Santiago.
-      </p>
-
-      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-        <a href="#catalogo-seccion" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-6 py-3 rounded-xl shadow-md transition flex items-center justify-center space-x-2">
-          <span>Ver Catálogo de Productos</span>
-          <i class="fa-solid fa-arrow-down text-sm"></i>
-        </a>
-        <a href="/descargar-lista-precios" download class="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3 rounded-xl backdrop-blur-xs transition flex items-center justify-center space-x-2">
-          <i class="fa-solid fa-file-excel text-amber-300"></i>
-          <span>Descargar Lista Excel (.csv)</span>
-        </a>
+      <div class="relative z-10 max-w-2xl space-y-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-amber-300">
+          Mayorista y minorista · Región Metropolitana
+        </p>
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-white leading-[1.12]">
+          Abastece tu negocio y hogar al mejor precio
+        </h1>
+        <p class="text-sm sm:text-base text-white/85 max-w-xl leading-relaxed">
+          Abarrotes, pastas, aceites, granos y salsas con precios escalonados. Mientras más llevas en pack o display, menos pagas por unidad.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#catalogo" class="bg-amber-400 hover:bg-amber-300 text-ink text-sm font-semibold px-5 py-2.5 rounded-md transition">
+            Ver productos
+          </a>
+          <a href="/descargar-lista-precios" download class="border border-white/35 hover:border-white/70 bg-white/10 text-white text-sm font-medium px-4 py-2.5 rounded-md transition inline-flex items-center gap-2">
+            <i class="fa-solid fa-file-arrow-down text-amber-300 text-xs" aria-hidden="true"></i>
+            <span>Lista de precios (CSV)</span>
+          </a>
+        </div>
       </div>
     </div>
 
-    <!-- Tarjetas informativas de confianza -->
-    <div class="grid grid-cols-2 gap-3 w-full lg:w-auto lg:min-w-[340px]">
-      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-        <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2">
-          <i class="fa-solid fa-boxes-packing text-sm"></i>
-        </div>
-        <p class="font-bold text-sm text-white">Precios Escalonados</p>
-        <p class="text-xs text-emerald-100/75 mt-0.5">Unidad, Pack y Display</p>
-      </div>
+    <!-- Slide 2: Promociones en Packs -->
+    <div data-hero-slide class="w-full shrink-0 relative p-8 sm:p-12 lg:p-14 lg:min-h-[340px] flex items-center bg-brand-dark">
+      <img
+        src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1400&q=80"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover opacity-55"
+      >
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/60 to-transparent"></div>
 
-      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-        <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2">
-          <i class="fa-solid fa-file-invoice-dollar text-sm"></i>
+      <div class="relative z-10 max-w-2xl space-y-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-amber-300">
+          Promociones en Packs
+        </p>
+        <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-white leading-[1.12]">
+          Lleva por pack y ahorra en cada unidad
+        </h2>
+        <p class="text-sm sm:text-base text-white/85 max-w-xl leading-relaxed">
+          Aprovecha nuestros formatos de 2 y 4 unidades en productos de alta rotación sin necesidad de comprar cajas completas.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#catalogo" class="bg-amber-400 hover:bg-amber-300 text-ink text-sm font-semibold px-5 py-2.5 rounded-md transition">
+            Ver packs disponibles
+          </a>
         </div>
-        <p class="font-bold text-sm text-white">Factura o Boleta</p>
-        <p class="text-xs text-emerald-100/75 mt-0.5">Para negocios y empresas</p>
       </div>
+    </div>
 
-      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-        <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2">
-          <i class="fa-solid fa-truck-fast text-sm"></i>
-        </div>
-        <p class="font-bold text-sm text-white">Despacho en RM</p>
-        <p class="text-xs text-emerald-100/75 mt-0.5">Gratis desde $50.000</p>
-      </div>
+    <!-- Slide 3: Despacho RM y Retiro -->
+    <div data-hero-slide class="w-full shrink-0 relative p-8 sm:p-12 lg:p-14 lg:min-h-[340px] flex items-center bg-neutral-900">
+      <img
+        src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1400&q=80"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover opacity-60"
+      >
+      <div class="absolute inset-0 bg-gradient-to-r from-neutral-950/85 via-neutral-900/55 to-brand-dark/25"></div>
 
-      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-        <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2">
-          <i class="fa-brands fa-whatsapp text-sm"></i>
+      <div class="relative z-10 max-w-2xl space-y-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-amber-300">
+          Logística y pagos · Santiago
+        </p>
+        <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-white leading-[1.12]">
+          Despacho en la Región Metropolitana
+        </h2>
+        <p class="text-sm sm:text-base text-white/85 max-w-xl leading-relaxed">
+          Pedido mínimo para despacho de $<%= shipping.minOrder.toLocaleString('es-CL') %>. Envío gratis sobre $<%= shipping.freeShippingThreshold.toLocaleString('es-CL') %> o retiro en bodega sin costo.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#catalogo" class="bg-amber-400 hover:bg-amber-300 text-ink text-sm font-semibold px-5 py-2.5 rounded-md transition">
+            Armar mi pedido
+          </a>
+          <a href="/despacho-y-retiro" class="border border-white/35 hover:border-white/70 bg-white/10 text-white text-sm font-medium px-4 py-2.5 rounded-md transition">
+            Ver comunas y condiciones
+          </a>
         </div>
-        <p class="font-bold text-sm text-white">Atención Directa</p>
-        <p class="text-xs text-emerald-100/75 mt-0.5">Venta rápida por WhatsApp</p>
       </div>
+    </div>
+  </div>
+
+  <!-- Controles del Slider -->
+  <button
+    type="button"
+    data-hero-prev
+    aria-label="Slide anterior"
+    class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/40 hover:bg-black/65 text-white items-center justify-center transition cursor-pointer"
+  >
+    <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
+  </button>
+  <button
+    type="button"
+    data-hero-next
+    aria-label="Siguiente slide"
+    class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/40 hover:bg-black/65 text-white items-center justify-center transition cursor-pointer"
+  >
+    <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+  </button>
+
+  <!-- Indicadores -->
+  <div class="absolute bottom-4 left-0 right-0 z-20 flex items-center justify-center gap-2">
+    <button type="button" data-hero-dot="0" aria-label="Ir al slide 1" class="w-6 h-1.5 rounded-full bg-amber-400 transition cursor-pointer"></button>
+    <button type="button" data-hero-dot="1" aria-label="Ir al slide 2" class="w-4 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition cursor-pointer"></button>
+    <button type="button" data-hero-dot="2" aria-label="Ir al slide 3" class="w-4 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition cursor-pointer"></button>
+  </div>
+</section>
+
+<!-- Franja de 4 beneficios -->
+<section id="como-funciona" class="scroll-mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-neutral-200 rounded-md bg-white divide-y sm:divide-y-0 sm:divide-x divide-neutral-200 mt-5 text-xs">
+  <div class="p-4 flex items-start gap-3">
+    <i class="fa-solid fa-tags text-brand mt-0.5" aria-hidden="true"></i>
+    <div>
+      <h2 class="font-semibold text-ink">Precios por cantidad</h2>
+      <p class="text-neutral-600 mt-0.5">Unidad, pack o display cerrado.</p>
+    </div>
+  </div>
+  <div class="p-4 flex items-start gap-3">
+    <i class="fa-solid fa-truck-fast text-brand mt-0.5" aria-hidden="true"></i>
+    <div>
+      <h2 class="font-semibold text-ink">Despacho en la RM</h2>
+      <p class="text-neutral-600 mt-0.5">Mínimo <span class="num">$<%= shipping.minOrder.toLocaleString('es-CL') %></span>. Gratis desde <span class="num">$<%= shipping.freeShippingThreshold.toLocaleString('es-CL') %></span>.</p>
+    </div>
+  </div>
+  <div class="p-4 flex items-start gap-3">
+    <i class="fa-solid fa-warehouse text-brand mt-0.5" aria-hidden="true"></i>
+    <div>
+      <h2 class="font-semibold text-ink">Retiro en bodega</h2>
+      <p class="text-neutral-600 mt-0.5">Sin costo adicional al coordinar.</p>
+    </div>
+  </div>
+  <div class="p-4 flex items-start gap-3">
+    <i class="fa-solid fa-file-invoice text-brand mt-0.5" aria-hidden="true"></i>
+    <div>
+      <h2 class="font-semibold text-ink">Boleta o factura</h2>
+      <p class="text-neutral-600 mt-0.5">Para tu casa, almacén o negocio.</p>
     </div>
   </div>
 </section>
 
-<!-- Banner Superior: Barra de Progreso Despacho Santiago -->
-<div id="catalogo-seccion" class="scroll-mt-20 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs mb-8">
-  <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-2.5">
-    <div class="flex items-center space-x-2.5">
-      <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-black">
-        <i class="fa-solid fa-truck-fast"></i>
-      </div>
-      <div>
-        <p data-shipping-text class="text-xs sm:text-sm font-medium text-slate-700">
-          <% if (cartTotal >= shipping.freeShippingThreshold) { %>
-            <span class="text-emerald-700 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>¡Felicidades! Tienes Despacho Gratis en Santiago</span>
-          <% } else { %>
-            Te faltan <strong>$<%= Math.max(0, shipping.freeShippingThreshold - cartTotal).toLocaleString('es-CL') %></strong> para <span class="text-emerald-700 font-bold">Despacho Gratis en RM</span>
-          <% } %>
-        </p>
-        <span class="text-[11px] text-slate-400">Despacho mínimo para pedidos: $<%= shipping.minOrder.toLocaleString('es-CL') %> CLP</span>
+<!-- Buscador móvil -->
+<div class="md:hidden mt-5">
+  <form action="/" method="get" role="search" data-search-form>
+    <div class="relative">
+      <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 text-xs" aria-hidden="true"></i>
+      <input
+        type="search"
+        name="q"
+        data-catalog-search
+        autocomplete="off"
+        aria-label="Buscar productos"
+        placeholder="Buscar producto o SKU..."
+        class="w-full bg-white border border-neutral-300 focus:border-brand rounded-md pl-9 pr-3 py-2 text-sm text-ink placeholder-neutral-400 focus:outline-none"
+      >
+      <div data-search-results class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-neutral-200 rounded-md shadow-lg z-50 divide-y divide-neutral-100 max-h-72 overflow-y-auto"></div>
+    </div>
+  </form>
+</div>
+
+<!-- Catálogo: Sidebar Categorías + Contenido -->
+<section id="catalogo" class="scroll-mt-20 mt-8 grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8">
+  <!-- Categorías y Filtros Desktop -->
+  <aside class="hidden lg:block space-y-6">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Categorías</p>
+      <div class="flex flex-col space-y-1" role="group" aria-label="Filtrar por categoría">
+        <% categories.forEach((cat, idx) => { %>
+          <button
+            type="button"
+            data-category-btn="<%= cat %>"
+            aria-pressed="<%= idx === 0 ? 'true' : 'false' %>"
+            class="filter-btn text-left text-sm py-1.5 px-3 rounded-r border-l-2 cursor-pointer <%= idx === 0 ? 'border-brand text-brand font-medium bg-brand-light/60' : 'border-transparent text-neutral-600' %>"
+          >
+            <%= cat %>
+          </button>
+        <% }) %>
       </div>
     </div>
 
-    <!-- Botón Descargar Lista CSV -->
-    <a href="/descargar-lista-precios" download class="inline-flex items-center space-x-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl border border-slate-200 transition">
-      <i class="fa-solid fa-file-excel text-emerald-700"></i>
-      <span>Descargar Lista de Precios (.csv)</span>
-    </a>
-  </div>
+    <!-- Filtro por Marca -->
+    <div class="pt-4 border-t border-neutral-200">
+      <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-2.5">Marca</p>
+      <div class="flex flex-col space-y-1" role="group" aria-label="Filtrar por marca">
+        <% ['Todas', 'MiSol', 'Pomarola', 'Miraflores', 'Carozzi', 'Vittorio', "Hellmann's"].forEach((brand, idx) => { %>
+          <button
+            type="button"
+            data-brand-btn="<%= brand %>"
+            aria-pressed="<%= idx === 0 ? 'true' : 'false' %>"
+            class="filter-btn text-left text-xs py-1.5 px-3 rounded-r border-l-2 cursor-pointer <%= idx === 0 ? 'border-brand text-brand font-medium bg-brand-light/60' : 'border-transparent text-neutral-600' %>"
+          >
+            <%= brand %>
+          </button>
+        <% }) %>
+      </div>
+    </div>
 
-  <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
-    <div data-shipping-progress class="bg-emerald-600 h-2.5 rounded-full transition-all duration-500" style="width: <%= Math.min(100, Math.round((cartTotal / shipping.freeShippingThreshold) * 100)) %>%"></div>
-  </div>
-</div>
+    <!-- Filtro por Precio Unidad (Slider) -->
+    <div class="pt-4 border-t border-neutral-200">
+      <div class="flex items-center justify-between mb-2">
+        <label for="price-slider" class="text-xs font-semibold uppercase tracking-wide text-neutral-500">Precio unidad</label>
+        <span id="price-slider-value" class="text-xs font-semibold text-brand num">Hasta $2.000</span>
+      </div>
+      <input
+        id="price-slider"
+        type="range"
+        min="600"
+        max="2000"
+        step="100"
+        value="2000"
+        class="w-full accent-brand cursor-pointer"
+      >
+      <div class="flex justify-between text-[11px] text-neutral-400 num mt-1">
+        <span>$600</span>
+        <span>$2.000</span>
+      </div>
+    </div>
+  </aside>
 
-<!-- Selector de Vistas y Controles de Catálogo -->
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-  <div>
-    <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Abastecimiento Mayorista</span>
-    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Catálogo de Productos</h1>
-  </div>
-
-  <!-- Switch: Cuadrícula vs. Pedido Rápido (Modo Almacenero) -->
-  <div class="flex items-center space-x-2 bg-slate-200/80 p-1 rounded-xl self-start md:self-auto">
-    <button type="button" data-view-mode="grid" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 bg-emerald-900 text-white shadow-xs cursor-pointer">
-      <i class="fa-solid fa-table-cells-large"></i>
-      <span>Cuadrícula</span>
-    </button>
-    <button type="button" data-view-mode="quick" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 bg-white text-slate-600 hover:text-slate-900 cursor-pointer">
-      <i class="fa-solid fa-list-check text-amber-500"></i>
-      <span>Pedido Rápido (Almacenero)</span>
-    </button>
-  </div>
-</div>
-
-<!-- VISTA 1: Cuadrícula Tradicional con Selector de Formato -->
-<div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-  <% products.forEach((product, idx) => { 
-    const defaultFormat = product.formats[0];
-  %>
-    <article
-      data-product-card
-      data-id="<%= product.id %>"
-      data-name="<%= product.name %>"
-      data-sku="<%= product.sku %>"
-      data-category="<%= product.category %>"
-      class="product-card bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl overflow-hidden flex flex-col"
-    >
-      <a href="/producto/<%= product.id %>" class="block relative h-52 bg-white border-b border-slate-100 overflow-hidden group p-4 flex items-center justify-center">
-        <img
-          src="<%= product.image %>"
-          alt="<%= product.name %>"
-          width="600"
-          height="400"
-          <% if (idx < 2) { %>fetchpriority="high"<% } else { %>loading="lazy"<% } %>
-          style="view-transition-name: product-img-<%= product.id %>"
-          class="w-full h-full object-contain group-hover:scale-105 transition duration-500"
+  <div class="min-w-0">
+    <!-- Categorías Mobile -->
+    <div class="lg:hidden flex items-center gap-2 overflow-x-auto pb-3 mb-4 no-scrollbar" role="group" aria-label="Filtrar por categoría">
+      <% categories.forEach((cat, idx) => { %>
+        <button
+          type="button"
+          data-category-btn="<%= cat %>"
+          aria-pressed="<%= idx === 0 ? 'true' : 'false' %>"
+          class="px-3 py-1.5 rounded-md text-xs border whitespace-nowrap transition cursor-pointer <%= idx === 0 ? 'border-brand bg-brand-light text-brand font-medium' : 'border-neutral-300 bg-white text-neutral-600' %>"
         >
-        <span class="absolute top-3 right-3 bg-slate-100/95 text-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-200">
-          <%= product.category %>
-        </span>
-      </a>
+          <%= cat %>
+        </button>
+      <% }) %>
+    </div>
 
-      <div class="p-5 flex-grow flex flex-col justify-between">
-        <div>
-          <span class="text-[11px] text-slate-400 font-semibold block mb-1">SKU: <%= product.sku %></span>
-          <a href="/producto/<%= product.id %>" class="block">
-            <h3 class="text-base font-extrabold text-slate-900 hover:text-emerald-800 transition"><%= product.name %></h3>
-          </a>
-          <p class="text-xs text-slate-500 mt-1 line-clamp-2"><%= product.description %></p>
+    <!-- Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-neutral-200">
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          data-open-filters
+          class="lg:hidden inline-flex items-center gap-1.5 border border-neutral-300 bg-white hover:border-neutral-400 text-xs font-medium text-ink px-2.5 py-1.5 rounded-md transition cursor-pointer"
+        >
+          <i class="fa-solid fa-sliders text-brand" aria-hidden="true"></i>
+          <span>Filtros</span>
+        </button>
+        <span id="catalog-count" class="text-xs font-medium text-neutral-600"><%= products.length %> productos</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2">
+          <label for="catalog-sort" class="text-xs text-neutral-500">Ordenar:</label>
+          <select id="catalog-sort" class="border border-neutral-300 rounded-md px-2.5 py-1.5 text-xs font-medium text-ink bg-white focus:border-brand focus:outline-none">
+            <option value="default">Destacados</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+          </select>
         </div>
 
-        <form action="/cart/add" method="POST" class="js-add-to-cart mt-4 pt-4 border-t border-slate-100">
-          <input type="hidden" name="productId" value="<%= product.id %>">
-          <input type="hidden" name="formatKey" value="<%= defaultFormat.key %>">
-
-          <!-- Selector de Modalidad (Unidad / Pack / Display) -->
-          <div class="mb-3">
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Modalidad de compra:</label>
-            <select data-format-select class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:bg-white focus:border-emerald-700 focus:outline-none cursor-pointer">
-              <% product.formats.forEach(f => { %>
-                <option value="<%= f.key %>" data-price="<%= f.price %>">
-                  <%= f.label %> — $<%= f.price.toLocaleString('es-CL') %> <%= f.savings ? '(' + f.savings + ')' : '' %>
-                </option>
-              <% }) %>
-            </select>
-          </div>
-
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <span class="text-[10px] text-slate-400 font-bold uppercase">Precio Formato</span>
-              <p data-card-price class="text-2xl font-black text-emerald-900">$<%= defaultFormat.price.toLocaleString('es-CL') %></p>
-            </div>
-            <a href="/producto/<%= product.id %>" class="text-xs font-bold text-emerald-700 hover:underline">Ficha completa →</a>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <div data-qty-wrapper class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50 h-10 shrink-0">
-              <button type="button" data-qty-step="-1" class="px-2.5 h-full text-slate-600 hover:text-emerald-800 font-bold text-sm cursor-pointer">-</button>
-              <input type="number" name="quantity" value="1" min="1" class="w-9 text-center bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none">
-              <button type="button" data-qty-step="1" class="px-2.5 h-full text-slate-600 hover:text-emerald-800 font-bold text-sm cursor-pointer">+</button>
-            </div>
-
-            <button type="submit" class="flex-1 h-10 bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 rounded-xl text-xs sm:text-sm transition flex items-center justify-center space-x-1.5 shadow-xs cursor-pointer">
-              <i class="fa-solid fa-cart-plus"></i>
-              <span>Agregar</span>
-            </button>
-          </div>
-        </form>
+        <div class="inline-flex border border-neutral-300 rounded-md overflow-hidden" role="group" aria-label="Cambiar vista">
+          <button
+            type="button"
+            data-view-mode="grid"
+            aria-pressed="true"
+            class="px-2.5 py-1.5 text-xs font-medium bg-ink text-white transition cursor-pointer"
+          >Cuadrícula</button>
+          <button
+            type="button"
+            data-view-mode="list"
+            aria-pressed="false"
+            class="px-2.5 py-1.5 text-xs font-medium bg-white text-neutral-600 hover:text-ink transition cursor-pointer border-l border-neutral-300"
+          >Lista</button>
+        </div>
       </div>
-    </article>
-  <% }) %>
-</div>
-
-<!-- VISTA 2: Pedido Rápido (Modo Almacenero B2B) -->
-<div id="quick-order-view" class="hidden bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-  <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-    <div>
-      <h3 class="font-extrabold text-slate-900 text-sm">Planilla de Compra Directa para Comerciantes</h3>
-      <p class="text-xs text-slate-500">Agrega múltiples formatos rápidamente directo a tu pedido.</p>
     </div>
-  </div>
 
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-xs sm:text-sm">
-      <thead class="bg-slate-100 text-slate-600 font-bold text-xs uppercase border-b border-slate-200">
-        <tr>
-          <th class="py-3 px-4">Producto</th>
-          <th class="py-3 px-4">Modalidad / Formato</th>
-          <th class="py-3 px-4">Precio</th>
-          <th class="py-3 px-4 text-center">Cantidad</th>
-          <th class="py-3 px-4 text-right">Acción</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-100">
-        <% products.forEach(p => { %>
-          <% p.formats.forEach(f => { %>
-            <tr data-quick-row data-name="<%= p.name %>" data-sku="<%= p.sku %>" class="hover:bg-slate-50/80 transition">
-              <td class="py-3 px-4">
-                <div class="flex items-center space-x-3">
-                  <img src="<%= p.image %>" alt="<%= p.name %>" class="w-10 h-10 object-contain p-0.5 bg-slate-50 border border-slate-200 rounded-lg">
-                  <div>
-                    <span class="font-bold text-slate-900 block leading-tight"><%= p.name %></span>
-                    <span class="text-[11px] text-slate-400 font-semibold">SKU: <%= p.sku %></span>
+    <p id="reorder-status" role="status" class="visually-hidden"></p>
+
+    <!-- Vista Cuadrícula -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
+      <% products.forEach((product, idx) => { 
+        const unitFormat = product.formats[0];
+      %>
+        <article
+          data-product-item
+          data-id="<%= product.id %>"
+          data-name="<%= product.name %>"
+          data-sku="<%= product.sku %>"
+          data-category="<%= product.category %>"
+          data-price="<%= unitFormat.price %>"
+          class="card-hover border border-neutral-200 rounded-md bg-white flex flex-col"
+        >
+          <a href="/producto/<%= product.id %>" class="block h-40 sm:h-48 bg-white p-3 sm:p-5 border-b border-neutral-200 flex items-center justify-center overflow-hidden">
+            <img
+              src="<%= product.image %>"
+              alt="<%= product.name %>"
+              width="400"
+              height="400"
+              <% if (idx < 2) { %>fetchpriority="high"<% } else { %>loading="lazy"<% } %>
+              style="view-transition-name: product-img-<%= product.id %>"
+              class="w-full h-full object-contain"
+            >
+          </a>
+
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="mb-3">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs uppercase tracking-wide text-neutral-500"><%= product.category %></span>
+                <span class="font-mono text-xs text-neutral-500"><%= product.sku %></span>
+              </div>
+              <a href="/producto/<%= product.id %>" class="block font-medium text-ink hover:text-brand transition">
+                <%= product.name %>
+              </a>
+            </div>
+
+            <form class="js-add-to-cart mt-auto space-y-3" action="/cart/add" method="POST">
+              <input type="hidden" name="productId" value="<%= product.id %>">
+
+              <fieldset class="space-y-1.5">
+                <legend class="visually-hidden">Formato</legend>
+                <% product.formats.forEach((f, fIdx) => { 
+                  const perUnit = Math.round(f.price / f.units);
+                %>
+                  <label class="format-row flex items-center justify-between gap-2 border border-neutral-200 rounded px-2.5 py-2 cursor-pointer text-xs has-[:checked]:bg-brand-light has-[:checked]:border-brand">
+                    <span class="flex items-center gap-2 min-w-0">
+                      <input type="radio" name="formatKey" value="<%= f.key %>" <%= fIdx === 0 ? 'checked' : '' %> class="accent-brand shrink-0">
+                      <span class="text-ink font-medium truncate"><%= f.label %></span>
+                    </span>
+                    <span class="text-right shrink-0">
+                      <span class="block font-semibold text-ink num">$<%= f.price.toLocaleString('es-CL') %></span>
+                      <% if (f.units > 1) { %>
+                        <span class="block text-[11px] text-neutral-500 num">$<%= perUnit.toLocaleString('es-CL') %> c/u</span>
+                      <% } %>
+                    </span>
+                  </label>
+                <% }) %>
+              </fieldset>
+
+              <div class="flex items-center gap-2 pt-1">
+                <div data-qty-wrapper class="inline-flex items-center border border-neutral-300 rounded-md bg-white h-9 shrink-0">
+                  <button type="button" aria-label="Disminuir cantidad" data-qty-step="-1" class="px-2.5 h-full text-neutral-600 hover:text-ink font-medium text-sm cursor-pointer">-</button>
+                  <input type="number" aria-label="Cantidad" name="quantity" value="1" min="1" class="w-9 text-center bg-transparent text-xs font-medium text-ink num focus:outline-none">
+                  <button type="button" aria-label="Aumentar cantidad" data-qty-step="1" class="px-2.5 h-full text-neutral-600 hover:text-ink font-medium text-sm cursor-pointer">+</button>
+                </div>
+
+                <button type="submit" class="flex-1 h-9 bg-brand hover:bg-brand-dark text-white text-xs font-medium px-3 rounded-md transition cursor-pointer">
+                  Agregar
+                </button>
+              </div>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+
+    <!-- Vista Lista -->
+    <div id="products-list" class="hidden border border-neutral-200 rounded-md overflow-x-auto bg-white">
+      <table class="w-full text-left text-xs sm:text-sm">
+        <thead class="bg-neutral-50 border-b border-neutral-200 text-xs uppercase tracking-wide text-neutral-500">
+          <tr>
+            <th class="py-2.5 px-3 font-medium">Producto</th>
+            <th class="py-2.5 px-3 font-medium">Unidad</th>
+            <th class="py-2.5 px-3 font-medium">Pack</th>
+            <th class="py-2.5 px-3 font-medium">Display</th>
+            <th class="py-2.5 px-3 font-medium text-right">Pedido</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-neutral-200">
+          <% products.forEach(p => { 
+            const fUnit = p.formats.find(f => f.key === 'unit');
+            const fPack = p.formats.find(f => f.key === 'pack');
+            const fDisplay = p.formats.find(f => f.key === 'display');
+          %>
+            <tr
+              data-product-item
+              data-id="<%= p.id %>"
+              data-name="<%= p.name %>"
+              data-sku="<%= p.sku %>"
+              data-category="<%= p.category %>"
+              data-price="<%= fUnit ? fUnit.price : p.formats[0].price %>"
+              class="hover:bg-neutral-50"
+            >
+              <td class="py-3 px-3">
+                <div class="flex items-center gap-3">
+                  <img src="<%= p.image %>" alt="<%= p.name %>" width="40" height="40" loading="lazy" class="w-10 h-10 object-contain bg-white border border-neutral-200 rounded p-0.5 shrink-0">
+                  <div class="min-w-0">
+                    <a href="/producto/<%= p.id %>" class="font-medium text-ink hover:text-brand block truncate"><%= p.name %></a>
+                    <span class="font-mono text-xs text-neutral-500"><%= p.sku %></span>
                   </div>
                 </div>
               </td>
-              <td class="py-3 px-4">
-                <span class="font-bold text-slate-800"><%= f.label %></span>
-                <% if (f.savings) { %>
-                  <span class="block text-[11px] text-emerald-700 font-semibold"><%= f.savings %></span>
+              <td class="py-3 px-3 whitespace-nowrap num">
+                <% if (fUnit) { %>
+                  <span class="font-medium text-ink">$<%= fUnit.price.toLocaleString('es-CL') %></span>
+                <% } else { %>
+                  <span class="text-neutral-400">—</span>
                 <% } %>
               </td>
-              <td class="py-3 px-4">
-                <span class="text-base font-black text-emerald-900">$<%= f.price.toLocaleString('es-CL') %></span>
+              <td class="py-3 px-3 whitespace-nowrap num">
+                <% if (fPack) { %>
+                  <span class="block font-medium text-ink">$<%= fPack.price.toLocaleString('es-CL') %></span>
+                  <span class="block text-[11px] text-neutral-500">$<%= Math.round(fPack.price / fPack.units).toLocaleString('es-CL') %> c/u</span>
+                <% } else { %>
+                  <span class="text-neutral-400">—</span>
+                <% } %>
               </td>
-              <td class="py-3 px-4 text-center">
-                <form action="/cart/add" method="POST" class="js-add-to-cart inline-flex items-center gap-2">
+              <td class="py-3 px-3 whitespace-nowrap num">
+                <% if (fDisplay) { %>
+                  <span class="block font-medium text-ink">$<%= fDisplay.price.toLocaleString('es-CL') %></span>
+                  <span class="block text-[11px] text-neutral-500">$<%= Math.round(fDisplay.price / fDisplay.units).toLocaleString('es-CL') %> c/u</span>
+                <% } else { %>
+                  <span class="text-neutral-400">—</span>
+                <% } %>
+              </td>
+              <td class="py-3 px-3 text-right whitespace-nowrap">
+                <form class="js-add-to-cart inline-flex items-center justify-end gap-1.5" action="/cart/add" method="POST">
                   <input type="hidden" name="productId" value="<%= p.id %>">
-                  <input type="hidden" name="formatKey" value="<%= f.key %>">
-                  <div data-qty-wrapper class="inline-flex items-center border border-slate-300 rounded-lg bg-white h-8">
-                    <button type="button" data-qty-step="-1" class="px-2 text-slate-600 hover:text-emerald-900 font-bold">-</button>
-                    <input type="number" name="quantity" value="1" min="1" class="w-8 text-center text-xs font-extrabold focus:outline-none">
-                    <button type="button" data-qty-step="1" class="px-2 text-slate-600 hover:text-emerald-900 font-bold">+</button>
-                  </div>
-              </td>
-              <td class="py-3 px-4 text-right">
-                  <button type="submit" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition cursor-pointer">
-                    + Añadir
+                  <select name="formatKey" aria-label="Formato para <%= p.name %>" class="border border-neutral-300 rounded px-2 py-1 text-xs bg-white text-ink focus:border-brand focus:outline-none">
+                    <% p.formats.forEach(f => { %>
+                      <option value="<%= f.key %>"><%= f.label %></option>
+                    <% }) %>
+                  </select>
+                  <input type="number" name="quantity" value="1" min="1" aria-label="Cantidad para <%= p.name %>" class="w-12 border border-neutral-300 rounded px-1.5 py-1 text-xs text-center num focus:border-brand focus:outline-none">
+                  <button type="submit" class="bg-brand hover:bg-brand-dark text-white text-xs font-medium px-2.5 py-1 rounded transition cursor-pointer">
+                    Agregar
                   </button>
                 </form>
               </td>
             </tr>
           <% }) %>
-        <% }) %>
-      </tbody>
-    </table>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Estado vacío -->
+    <div id="catalog-empty" class="hidden border border-neutral-200 rounded-md p-8 text-center mt-4 text-sm text-neutral-600">
+      No hay productos que coincidan con tu búsqueda.
+    </div>
   </div>
-</div>
+</section>
+
+<!-- Drawer de Filtros Móvil -->
+<dialog id="mobile-filters-drawer" closedby="any" aria-labelledby="mobile-filters-title" class="m-0 mr-auto h-[100dvh] max-h-[100dvh] w-[min(85vw,20rem)] border-r border-neutral-200 bg-white p-0 shadow-xl">
+  <div class="px-5 py-4 border-b border-neutral-200 flex items-center justify-between">
+    <h2 id="mobile-filters-title" class="text-sm font-semibold text-ink">Filtrar productos</h2>
+    <button type="button" data-close-filters aria-label="Cerrar filtros" class="w-8 h-8 rounded text-neutral-500 hover:text-ink flex items-center justify-center cursor-pointer">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="p-5 space-y-6 overflow-y-auto flex-1">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-2">Marca</p>
+      <div class="flex flex-wrap gap-1.5">
+        <% ['Todas', 'MiSol', 'Pomarola', 'Miraflores', 'Carozzi', 'Vittorio', "Hellmann's"].forEach((brand, idx) => { %>
+          <button
+            type="button"
+            data-brand-btn="<%= brand %>"
+            aria-pressed="<%= idx === 0 ? 'true' : 'false' %>"
+            class="px-2.5 py-1 rounded text-xs border transition cursor-pointer <%= idx === 0 ? 'border-brand bg-brand-light text-brand font-medium' : 'border-neutral-300 bg-white text-neutral-600' %>"
+          >
+            <%= brand %>
+          </button>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-neutral-200">
+      <div class="flex items-center justify-between mb-2">
+        <label for="mobile-price-slider" class="text-xs font-semibold uppercase tracking-wide text-neutral-500">Precio unidad</label>
+        <span data-price-slider-value class="text-xs font-semibold text-brand num">Hasta $2.000</span>
+      </div>
+      <input
+        id="mobile-price-slider"
+        data-price-slider
+        type="range"
+        min="600"
+        max="2000"
+        step="100"
+        value="2000"
+        class="w-full accent-brand cursor-pointer"
+      >
+      <div class="flex justify-between text-[11px] text-neutral-400 num mt-1">
+        <span>$600</span>
+        <span>$2.000</span>
+      </div>
+    </div>
+
+    <button type="button" data-close-filters class="w-full bg-brand hover:bg-brand-dark text-white text-xs font-medium py-2.5 rounded-md transition cursor-pointer">
+      Ver resultados
+    </button>
+  </div>
+</dialog>
+
+<!-- Sucursal Principal (Google Maps) -->
+<section class="mt-14 pt-10 border-t border-neutral-200">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <div class="lg:col-span-4 border border-neutral-200 rounded-md bg-neutral-50 p-6 flex flex-col justify-between gap-4">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-md bg-brand-light border border-brand/20 text-brand flex items-center justify-center shrink-0">
+            <!-- Lucide map-pin icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </span>
+          <p class="text-xs font-semibold uppercase tracking-wide text-brand">Sucursal Principal</p>
+        </div>
+        <h2 class="text-xl font-semibold text-ink">Visítanos o retira tu pedido</h2>
+        <p class="text-sm text-neutral-600 leading-relaxed">
+          Avenida Pedro Fontova 3921, Región Metropolitana, Santiago.
+        </p>
+      </div>
+
+      <div class="pt-4 border-t border-neutral-200 space-y-2 text-xs text-neutral-600">
+        <p class="flex items-center gap-2">
+          <i class="fa-solid fa-location-dot text-brand" aria-hidden="true"></i>
+          <span class="font-medium text-ink">Av. Pedro Fontova 3921</span>
+        </p>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Avenida+Pedro+Fontova+3921,+Santiago,+Chile"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white text-xs font-medium px-4 py-2 rounded-md transition mt-2"
+        >
+          <span>Abrir en Google Maps</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-8 border border-neutral-200 rounded-md overflow-hidden bg-neutral-100 min-h-[280px]">
+      <iframe
+        title="Ubicación Comercial Melgarejo - Avenida Pedro Fontova 3921"
+        src="https://maps.google.com/maps?q=Avenida%20Pedro%20Fontova%203921%2C%20Santiago%2C%20Chile&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        width="100%"
+        height="300"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="w-full h-full min-h-[280px]"
+      ></iframe>
+    </div>
+  </div>
+</section>
 
 <%- include('partials/footer') %>

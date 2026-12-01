@@ -54,7 +54,8 @@ function buildWhatsAppUrl(order) {
   waText += `*TOTAL: $${order.total.toLocaleString('es-CL')} CLP*\n\n`;
   waText += `_Favor confirmar recepción para coordinar despacho._`;
 
-  return `https://wa.me/569XXXXXXXX?text=${encodeURIComponent(waText)}`;
+  const waNumber = process.env.WHATSAPP_NUMBER || '';
+  return `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
 }
 
 function wantsJson(req) {
@@ -148,6 +149,20 @@ router.post('/remove', (req, res) => {
     return res.json({
       ok: true,
       ...getCartSummary(req.session.cart || [])
+    });
+  }
+
+  res.redirect('/cart');
+});
+
+// Vaciar todo el carrito
+router.post('/clear', (req, res) => {
+  req.session.cart = [];
+
+  if (wantsJson(req)) {
+    return res.json({
+      ok: true,
+      ...getCartSummary([])
     });
   }
 

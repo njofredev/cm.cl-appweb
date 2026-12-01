@@ -36,15 +36,33 @@ router.get('/producto/:id', (req, res) => {
   });
 });
 
+// Página de Precios por Volumen
+router.get('/precios-por-volumen', (req, res) => {
+  res.render('volumen', {
+    title: 'Precios por Volumen | Comercial Melgarejo',
+    products: products.getAll(),
+    shipping: products.getShippingSettings()
+  });
+});
+
+// Página de Despacho y Retiro
+router.get('/despacho-y-retiro', (req, res) => {
+  res.render('despacho', {
+    title: 'Despacho y Retiro | Comercial Melgarejo',
+    comunas: products.getComunas(),
+    shipping: products.getShippingSettings()
+  });
+});
+
 // Descargar lista de precios en formato CSV compatible con Excel
 router.get('/descargar-lista-precios', (req, res) => {
   const allProducts = products.getAll();
-  let csv = '\uFEFFSKU;Producto;Categoría;Formato;Precio CLP;Detalle / Ahorro\n';
+  let csv = '\uFEFFSKU;Producto;Categoría;Formato;Unidades;Precio formato;Precio por unidad\n';
 
   allProducts.forEach((p) => {
     p.formats.forEach((f) => {
-      const extra = f.savings ? f.savings : (f.unitEquivalent ? `$${f.unitEquivalent} c/u` : '');
-      csv += `"${p.sku}";"${p.name}";"${p.category}";"${f.label}";${f.price};"${extra}"\n`;
+      const unitPrice = Math.round(f.price / f.units);
+      csv += `"${p.sku}";"${p.name}";"${p.category}";"${f.label}";${f.units};${f.price};${unitPrice}\n`;
     });
   });
 

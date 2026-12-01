@@ -1,71 +1,59 @@
 <%- include('partials/header') %>
 
-<div class="flex items-center justify-between mb-8">
-  <div>
-    <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Revisión de Pedido</span>
-    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5 flex items-center gap-3">
-      <i class="fa-solid fa-cart-shopping text-emerald-800"></i>
-      <span>Tu Carrito de Compras</span>
-    </h1>
-  </div>
-  <a href="/" class="text-sm font-bold text-emerald-800 hover:text-emerald-950 hidden sm:inline-flex items-center gap-1.5">
-    <i class="fa-solid fa-arrow-left text-xs"></i>
-    <span>Seguir comprando</span>
-  </a>
+<div class="flex items-center justify-between gap-4 pb-5 border-b border-neutral-200 mb-6">
+  <h1 class="text-2xl font-semibold tracking-tight text-ink">Tu pedido</h1>
+  <a href="/" class="text-xs font-medium text-brand hover:underline">Seguir comprando</a>
 </div>
 
 <% if (cart.length === 0) { %>
-  <div class="bg-white rounded-3xl p-12 text-center border border-slate-200 shadow-xs max-w-lg mx-auto">
-    <div class="w-20 h-20 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-5 text-3xl">
-      <i class="fa-solid fa-basket-shopping"></i>
-    </div>
-    <h3 class="text-xl font-extrabold text-slate-900 mb-2">Tu carrito está vacío</h3>
-    <p class="text-slate-500 text-sm mb-6">Explora nuestro catálogo mayorista y agrega los productos que necesitas.</p>
-    <a href="/" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-7 py-3 rounded-xl transition inline-block shadow-sm">
-      Ir al Catálogo
+  <div class="border border-neutral-200 rounded-md p-10 text-center max-w-md mx-auto">
+    <p class="text-sm font-medium text-ink">Tu pedido está vacío.</p>
+    <p class="text-xs text-neutral-500 mt-1 mb-5">Agrega productos del catálogo para comenzar.</p>
+    <a href="/" class="inline-block bg-brand hover:bg-brand-dark text-white text-xs font-medium px-5 py-2.5 rounded-md transition">
+      Ir al catálogo
     </a>
   </div>
 <% } else { %>
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <!-- Lista de Items -->
-    <div class="lg:col-span-2 space-y-4">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+    <!-- Lista de items -->
+    <div class="lg:col-span-2 border border-neutral-200 rounded-md bg-white divide-y divide-neutral-200">
       <% cart.forEach(item => { %>
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center space-x-4">
+        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5 min-w-0">
             <a href="/producto/<%= item.id %>" class="shrink-0">
-              <img src="<%= item.image %>" alt="<%= item.name %>" class="w-20 h-20 rounded-xl object-cover bg-slate-100 border border-slate-200/70">
+              <img src="<%= item.image %>" alt="<%= item.name %>" width="48" height="48" class="w-12 h-12 rounded object-contain bg-white border border-neutral-200 p-0.5">
             </a>
-            <div>
-              <span class="text-[11px] font-semibold text-slate-400">SKU: <%= item.sku || ('CM-' + item.id) %></span>
-              <a href="/producto/<%= item.id %>" class="block font-extrabold text-slate-900 hover:text-emerald-800 transition"><%= item.name %></a>
-              <p class="text-xs text-slate-500 mt-0.5">$<%= item.price.toLocaleString('es-CL') %> c/u</p>
+            <div class="min-w-0">
+              <a href="/producto/<%= item.id %>" class="text-sm font-medium text-ink hover:text-brand transition block truncate"><%= item.name %></a>
+              <p class="text-xs text-neutral-500 mt-0.5">
+                <%= item.formatLabel %> · <span class="num">$<%= item.price.toLocaleString('es-CL') %></span>
+              </p>
             </div>
           </div>
 
-          <div class="flex items-center justify-between sm:justify-end gap-5 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-            <!-- Controles de cantidad -->
-            <div class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50 h-9">
-              <form action="/cart/update" method="POST" class="inline">
-                <input type="hidden" name="productId" value="<%= item.id %>">
+          <div class="flex items-center justify-between sm:justify-end gap-5 pt-2 sm:pt-0 border-t sm:border-t-0 border-neutral-100">
+            <div class="inline-flex items-center border border-neutral-300 rounded-md bg-white h-8">
+              <form action="/cart/update" method="POST" class="inline h-full">
+                <input type="hidden" name="cartItemId" value="<%= item.cartItemId %>">
                 <input type="hidden" name="quantity" value="<%= item.quantity - 1 %>">
-                <button type="submit" class="px-3 h-9 text-slate-600 hover:text-emerald-900 font-bold cursor-pointer">-</button>
+                <button type="submit" aria-label="Disminuir cantidad" class="px-2.5 h-full text-neutral-600 hover:text-ink text-xs font-medium cursor-pointer">-</button>
               </form>
-              <span class="px-2 text-sm font-extrabold text-slate-900"><%= item.quantity %></span>
-              <form action="/cart/update" method="POST" class="inline">
-                <input type="hidden" name="productId" value="<%= item.id %>">
+              <span class="px-2 text-xs font-medium text-ink num"><%= item.quantity %></span>
+              <form action="/cart/update" method="POST" class="inline h-full">
+                <input type="hidden" name="cartItemId" value="<%= item.cartItemId %>">
                 <input type="hidden" name="quantity" value="<%= item.quantity + 1 %>">
-                <button type="submit" class="px-3 h-9 text-slate-600 hover:text-emerald-900 font-bold cursor-pointer">+</button>
+                <button type="submit" aria-label="Aumentar cantidad" class="px-2.5 h-full text-neutral-600 hover:text-ink text-xs font-medium cursor-pointer">+</button>
               </form>
             </div>
 
-            <span class="font-black text-lg text-emerald-900 min-w-[95px] text-right">
+            <span class="text-sm font-semibold text-ink min-w-[80px] text-right num">
               $<%= (item.price * item.quantity).toLocaleString('es-CL') %>
             </span>
 
             <form action="/cart/remove" method="POST">
-              <input type="hidden" name="productId" value="<%= item.id %>">
-              <button type="submit" title="Eliminar producto" class="w-9 h-9 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition cursor-pointer">
-                <i class="fa-solid fa-trash-can"></i>
+              <input type="hidden" name="cartItemId" value="<%= item.cartItemId %>">
+              <button type="submit" class="text-xs text-neutral-500 hover:text-red-600 transition cursor-pointer">
+                Quitar
               </button>
             </form>
           </div>
@@ -74,31 +62,47 @@
     </div>
 
     <!-- Resumen -->
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs h-fit sticky top-24">
-      <h3 class="text-lg font-extrabold text-slate-900 mb-4 pb-3 border-b border-slate-100">Resumen del Pedido</h3>
-      <div class="space-y-2.5 text-sm mb-5">
-        <div class="flex justify-between text-slate-600">
-          <span>Productos (<%= cartCount %> unidades)</span>
-          <span class="font-semibold">$<%= total.toLocaleString('es-CL') %></span>
-        </div>
-        <div class="flex justify-between text-slate-600">
-          <span>Despacho / Retiro</span>
-          <span class="text-emerald-700 font-semibold">A coordinar</span>
-        </div>
+    <aside class="border border-neutral-200 rounded-md bg-neutral-50 p-5 sticky top-24">
+      <h2 class="text-sm font-semibold text-ink pb-3 border-b border-neutral-200 mb-4">Resumen</h2>
+
+      <div class="flex justify-between items-baseline text-sm mb-4">
+        <span class="text-neutral-600">Subtotal (<%= cartCount %> <%= cartCount === 1 ? 'ítem' : 'ítems' %>)</span>
+        <span class="text-xl font-semibold text-ink num">$<%= total.toLocaleString('es-CL') %></span>
       </div>
 
-      <div class="pt-4 border-t border-slate-100 flex justify-between items-baseline mb-6">
-        <span class="text-slate-800 font-bold">Total Estimado</span>
-        <span class="text-3xl font-black text-emerald-900">$<%= total.toLocaleString('es-CL') %></span>
+      <!-- Barra de envío -->
+      <div class="mb-4">
+        <div class="w-full bg-neutral-200 rounded-full h-1 overflow-hidden mb-1.5">
+          <div data-shipping-progress class="bg-brand h-1 transition-all duration-300" style="width: <%= freeShippingProgress %>%"></div>
+        </div>
+        <p data-shipping-text class="text-xs text-neutral-600">
+          <% if (total >= shipping.freeShippingThreshold) { %>
+            Despacho gratis en la Región Metropolitana aplicado.
+          <% } else { %>
+            Te faltan <span class="font-medium text-ink num">$<%= remainingForFreeShipping.toLocaleString('es-CL') %></span> para despacho gratis.
+          <% } %>
+        </p>
+        <% if (total < shipping.minOrder) { %>
+          <p class="text-xs text-neutral-500 mt-2">
+            Para despacho el mínimo es <span class="num">$<%= shipping.minOrder.toLocaleString('es-CL') %></span>. Montos menores: retiro en bodega.
+          </p>
+        <% } %>
       </div>
 
-      <a href="/cart/checkout" class="w-full block text-center bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3.5 rounded-xl shadow-md transition">
-        Continuar al Checkout
+      <a href="/cart/checkout" class="w-full block text-center bg-brand hover:bg-brand-dark text-white text-sm font-medium py-2.5 rounded-md transition">
+        Continuar con el pedido
       </a>
-      <a href="/" class="w-full block text-center text-slate-500 hover:text-slate-800 text-sm mt-3.5 font-semibold">
-        ← Agregar más productos
-      </a>
-    </div>
+      <div class="flex items-center justify-between mt-3">
+        <a href="/" class="text-xs text-neutral-600 hover:text-ink">
+          Seguir comprando
+        </a>
+        <form action="/cart/clear" method="POST">
+          <button type="submit" class="text-xs text-neutral-500 hover:text-red-600 transition cursor-pointer">
+            Vaciar carrito
+          </button>
+        </form>
+      </div>
+    </aside>
   </div>
 <% } %>
 

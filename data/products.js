@@ -1,4 +1,5 @@
 // Catálogo comercial con variantes de venta mayorista y detalle
+// TODO: confirmar con el cliente las unidades por display (el Excel solo trae precio por unidad en display)
 const sampleProducts = [
   {
     id: 1,
@@ -8,9 +9,9 @@ const sampleProducts = [
     image: '/images/products/1.jpg',
     description: 'Tallarines tradicionales 77 MiSol de excelente rendimiento para almacén o casino.',
     formats: [
-      { key: 'unit', label: 'Unidad (1 paquete)', price: 600, minQty: 1 },
-      { key: 'pack', label: 'Pack 4 paquetes', price: 2000, minQty: 1, savings: 'Ahorras $400' },
-      { key: 'display', label: 'Display (Caja x 20 paquetes)', price: 9000, unitEquivalent: 450, minQty: 1, savings: '$450 c/u' }
+      { key: 'unit', label: 'Unidad', units: 1, price: 600 },
+      { key: 'pack', label: 'Pack 4 un.', units: 4, price: 2000 },
+      { key: 'display', label: 'Display 20 un.', units: 20, price: 9000 }
     ]
   },
   {
@@ -21,9 +22,9 @@ const sampleProducts = [
     image: '/images/products/2.jpg',
     description: 'Salsa de tomate Pomarola tradicional, producto de alta demanda diaria.',
     formats: [
-      { key: 'unit', label: 'Unidad (1 sachet)', price: 600, minQty: 1 },
-      { key: 'pack', label: 'Pack 2 sachets', price: 1000, minQty: 1, savings: '2 en $1.000' },
-      { key: 'display', label: 'Display (Caja x 24 sachets)', price: 10800, unitEquivalent: 450, minQty: 1, savings: '$450 c/u' }
+      { key: 'unit', label: 'Unidad', units: 1, price: 600 },
+      { key: 'pack', label: 'Pack 2 un.', units: 2, price: 1000 },
+      { key: 'display', label: 'Display 24 un.', units: 24, price: 10800 }
     ]
   },
   {
@@ -34,9 +35,9 @@ const sampleProducts = [
     image: '/images/products/3.jpg',
     description: 'Aceite vegetal refinado MiSol 900 ml, básico esencial para todo negocio.',
     formats: [
-      { key: 'unit', label: 'Unidad (1 botella)', price: 1900, minQty: 1 },
-      { key: 'pack', label: 'Pack 2 botellas', price: 3500, minQty: 1, savings: '2 en $3.500' },
-      { key: 'display', label: 'Display (Caja x 12 botellas)', price: 20400, unitEquivalent: 1700, minQty: 1, savings: '$1.700 c/u' }
+      { key: 'unit', label: 'Unidad', units: 1, price: 1900 },
+      { key: 'pack', label: 'Pack 2 un.', units: 2, price: 3500 },
+      { key: 'display', label: 'Display 12 un.', units: 12, price: 20400 }
     ]
   },
   {
@@ -47,8 +48,8 @@ const sampleProducts = [
     image: '/images/products/4.jpg',
     description: 'Arroz Miraflores Grado 1 grano largo ancho seleccionado.',
     formats: [
-      { key: 'unit', label: 'Unidad (1 kg)', price: 1800, minQty: 1 },
-      { key: 'display', label: 'Display (Fardo x 10 bolsas)', price: 16000, unitEquivalent: 1600, minQty: 1, savings: '$1.600 c/u' }
+      { key: 'unit', label: 'Unidad', units: 1, price: 1800 },
+      { key: 'display', label: 'Display 10 un.', units: 10, price: 16000 }
     ]
   },
   {
@@ -59,8 +60,8 @@ const sampleProducts = [
     image: '/images/products/5.jpg',
     description: 'Spaghetti Carozzi N° 5 pasta clásica chilena de sémola pura.',
     formats: [
-      { key: 'unit', label: 'Unidad (1 paquete)', price: 1000, minQty: 1 },
-      { key: 'display', label: 'Display (Caja x 20 paquetes)', price: 15000, unitEquivalent: 750, minQty: 1, savings: '$750 c/u' }
+      { key: 'unit', label: 'Unidad', units: 1, price: 1000 },
+      { key: 'display', label: 'Display 20 un.', units: 20, price: 15000 }
     ]
   },
   {
@@ -69,11 +70,11 @@ const sampleProducts = [
     name: 'Spaghetti Vittorio',
     category: 'Pastas',
     image: '/images/products/6.jpg',
-    description: 'Spaghetti Vittorio calidad premium para venta en mostrador o cocina.',
+    description: 'Spaghetti Vittorio calidad superior para venta en mostrador o cocina.',
     formats: [
-      { key: 'unit', label: 'Unidad (1 paquete)', price: 800, minQty: 1 },
-      { key: 'pack', label: 'Pack 2 paquetes', price: 1500, minQty: 1, savings: '2 en $1.500' },
-      { key: 'display', label: 'Display (Caja x 20 paquetes)', price: 14000, unitEquivalent: 700, minQty: 1, savings: '$700 c/u' }
+      { key: 'unit', label: 'Unidad', units: 1, price: 800 },
+      { key: 'pack', label: 'Pack 2 un.', units: 2, price: 1500 },
+      { key: 'display', label: 'Display 20 un.', units: 20, price: 14000 }
     ]
   },
   {
@@ -84,8 +85,8 @@ const sampleProducts = [
     image: '/images/products/7.jpg',
     description: 'Mayonesa clásica Hellmann\'s en formato familiar doypack.',
     formats: [
-      { key: 'unit', label: 'Unidad (1 doypack)', price: 2000, minQty: 1 },
-      { key: 'display', label: 'Display (Caja x 12 unidades)', price: 21000, unitEquivalent: 1750, minQty: 1, savings: '$1.750 c/u' }
+      { key: 'unit', label: 'Unidad', units: 1, price: 2000 },
+      { key: 'display', label: 'Display 12 un.', units: 12, price: 21000 }
     ]
   }
 ];
